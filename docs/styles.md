@@ -48,11 +48,12 @@ Convención BEM abreviada (`bloque__elemento--variante`).
 - Rail: `.rail`, `.rail__title`, `.rail__hint`, `.rail__list`, `.rail__lane`, `.rail__lane-fill`, `.commit`, `.commit__dot--{blue|green|orange|gray}`, `.commit__hash`, `.commit__msg`, `.commit__sub`.
 - Hero: `.hero`, `.hero__path`, `.hero__path-file`, `.hero__title`, `.hero__lede`, `.hero__panels`, `.actions`.
 - Botones: `.btn`, `.btn--solid`, `.btn--contact`, `.btn--muted`, `.btn__note`.
-- Paneles y diff: `.panel`, `.panel__head`, `.diff`, `.diff__line--{add|del}`, `.branches`, `.tags`.
+- Paneles y diff: `.panel`, `.panel__head`, `.diff`, `.diff__line--{add|del}`, `.branches`, `.branches__list`, `.branches__link`, `.branches__name`, `.branches__status`, `.tags`.
 - Secciones: `.section`, `.section--release`, `.sec-head`, `.sec-head__meta`, `.sec-head__title`, `.sec-head__intro`.
 - Estados: `.pending`, `.pending__badge`, `.pending__title`, `.pending__note`, `.pending__action`.
-- Casos: `.cases`, `.case`, `.case__head`, `.case__branch`, `.case__title`, `.case__fields`, `.case__row`, `.case__links`.
-- Stack y método: `.stack`, `.stack__group`, `.stack__label`, `.stack__items`, `.stack__note`, `.method`, `.method__step`, `.method__n`, `.method__label`, `.method__text`.
+- Casos: `.cases`, `.case`, `.case__head`, `.case__branch`, `.case__status`, `.case__title`, `.case__fields`, `.case__row`, `.case__links`.
+- Experiencia: `.exp-list`, `.exp`, `.exp__head`, `.exp__company`, `.exp__dates`, `.exp__role`, `.exp__evidence`.
+- Stack y método: `.stack`, `.stack__group`, `.stack__label`, `.stack__items`, `.stack__item`, `.stack__name`, `.stack__level` (con `data-level={production|solid|foundations|certified|advanced}`), `.stack__evidence` (nota por tecnología), `.stack__note` (párrafo de sección), `.method`, `.method__step`, `.method__n`, `.method__label`, `.method__text`.
 - Contacto: `.contact__lede`, `.contact__actions`, `.contact__list`, `.contact__row`, `.contact__pending`, `.link`, `.foot`, `.foot__top`.
 
 ## Breakpoints
@@ -75,7 +76,7 @@ El layout no debe generar scroll horizontal. Comprobado hasta 492px de ancho CSS
 ## Gotchas
 
 - El tema viaja en `data-theme` en `<html>`: `public/boot.js` lo pre-pinta (`?theme=` > `localStorage 'portfolio:theme'` > `prefers-color-scheme`) y `src/theme.js` alterna. No inyectar `<style>` ni usar el atributo `style=`: la CSP es `style-src 'self'` y los tokens viven solo en `src/index.css`. La manipulación de estilos vía CSSOM (`el.style.setProperty`) sí está permitida.
-- El progreso del carril del rail (`--rail-progress`) se escribe con `useLayoutEffect` en `CommitRail.jsx`, no con React `style`.
+- El progreso del carril del rail y los fades de sección se animan con scroll-driven animations en CSS (`animation-timeline` sobre `.doc`); `CommitRail.jsx` ya no usa CSSOM ni `useLayoutEffect`.
 - El conmutador de tema es una pill de dos caras (`.switch`, sol/luna SVG con `currentColor`); las caras activas se colorean con `--paper` sobre el pulgar `--ink`. Iconos siempre dibujados, nunca glifos Unicode.
 - Las cadenas visibles son bilingües ES/EN y viven en `src/content.js`; los comentarios de código, en español.
 - El detector de Impeccable no evalúa reglas de elemento con `detect src/`; usar `detect --cdp <puerto>` contra el dev server (ver `docs/testing.md`).

@@ -68,6 +68,9 @@ Suite por área (cada fichero cubre una funcionalidad):
 - `rail.test.jsx` — el rail de commits muestra un enlace `#id` por sección, con su hash y tipo, y se traduce al cambiar de idioma.
 - `content.test.js` — paridad bilingüe: ES y EN exponen exactamente las mismas claves; coherencia de `sections`, `rail` y `links`.
 - `contact.test.jsx` — estados pendientes (LinkedIn/CV cuando `links` está vacío) y copiar email con mock de `navigator.clipboard`.
+- `sections.test.jsx` — contenido real renderizado: proyectos (nombre + badge `status`, traducción), experiencia (empresa/rol/fechas) y stack (etiquetas de nivel localizadas + nota de evidencia).
+
+> Las suites JSX requieren `@testing-library/dom` (peer dependency de `@testing-library/react`); debe estar instalada explícitamente. Las interacciones usan `fireEvent` (envuelve en `act`), no `.click()` nativo, para que React 19 vuelque el estado.
 
 Al añadir tests nuevos:
 

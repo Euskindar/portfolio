@@ -12,7 +12,7 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 2. `boot.js` pre-pinta el tema en `<html>` antes del primer render: `?theme=` → `localStorage 'portfolio:theme'` → `prefers-color-scheme`, y sincroniza los metas `theme-color` (sin CSS inyectado; los tokens viven en `src/index.css`).
 3. `index.html` carga `src/index.css` y `src/App.css` por `<link>` (compatible con la CSP) y `main.jsx` monta `<App />` en `<StrictMode>`.
 4. `App.jsx` resuelve el idioma (`?lang=` → `localStorage` → `es`) y el tema (lee `data-theme` de `<html>`), renderiza la barra, el rail y las seis secciones.
-5. Un `IntersectionObserver` sigue la sección visible y actualiza `activeId`; el rail refleja progreso y estado activo con `aria-current` (el progreso se escribe como custom property vía CSSOM por la CSP).
+5. Un `IntersectionObserver` sigue la sección visible y actualiza `activeId`; el rail refleja el estado activo con `aria-current`. El progreso del carril y los fades de sección se animan con scroll-driven animations en CSS (sin CSSOM).
 6. El cambio de idioma actualiza `content[lang]`, `document.documentElement.lang` y `document.title`, y guarda la preferencia. El conmutador de tema llama a `EuskindarTheme.toggle()` (`src/theme.js`), que alterna `data-theme`, persiste en `localStorage` y sincroniza los metas.
 
 ## File map
@@ -27,22 +27,26 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 | `src/content.js` | Única fuente de contenido ES/EN, `links` (email, GitHub, LinkedIn, CV) y `sections` (id, hash, tipo, nodo) |
 | `src/components/RepoBar.jsx` | Barra de repositorio, conmutador ES/EN y switch de tema (pill de dos caras con SVG) |
 | `src/components/CommitRail.jsx` | Grafo/índice de commits con carril de progreso |
-| `src/components/Sections.jsx` | `SectionHead`, `PendingPanel`, `ProjectCase` |
+| `src/components/Sections.jsx` | `SectionHead`, `PendingPanel`, `ProjectCase` (con badge `status`), `ExperienceCase` |
 | `src/App.css` | Estilos de estructura y componentes |
 | `src/index.css` | `@font-face`, tokens, base, accesibilidad y reduced-motion |
 | `public/fonts/` | Archivo y Azeret Mono autoalojadas (woff2, subsets latin/latin-ext) |
 | `public/favicon.svg` | Marca gráfica del grafo |
-| `vite.config.js` | Configuración de Vite con el plugin React SWC |
+| `public/Julen_Perez_Hernandez_CV.pdf` | CV descargable; `links.cv` lo resuelve con `import.meta.env.BASE_URL` |
+| `vite.config.js` | Configuración de Vite con `@vitejs/plugin-react` y PWA |
 | `eslint.config.js` | ESLint 9 flat config (JS/JSX; `react/prop-types` desactivado: no hay PropTypes ni TS) |
 
 ## Contrato de contenido
 
 `src/content.js` es el punto único de edición de datos reales:
 
-- `content.es` y `content.en` deben tener **las mismas claves**. Si se añade una cadena, se añade en ambos idiomas.
-- `links` es independiente del idioma. Un enlace vacío (`''`) no se renderiza: LinkedIn y CV se muestran como pendientes hasta que existan.
+- `content.es` y `content.en` deben tener **las mismas claves** de objeto. Si se añade una cadena, se añade en ambos idiomas (`content.test.js` lo verifica; los arrays cuentan como hoja).
+- `links` es independiente del idioma. Un enlace vacío (`''`) no se renderiza: LinkedIn y CV se muestran como pendientes hasta que existan. Actualmente `linkedin` y `cv` están poblados.
 - `sections` define el orden de lectura, el hash y el color de nodo de cada sección. El rail y el observador se derivan de ahí.
-- `projects.items` y la lista de experiencia arrancan vacíos; la UI detecta el vacío y muestra `PendingPanel`. No rellenar con datos de ejemplo.
+- `projects.items[]`: `{ slug, name, status, problem, role, stack, decision, result, links[] }`. `status` es un token neutro tipo git (p. ej. `production · honor-grade`) que se muestra en la tarjeta y en el panel branches del hero. `links[]` son `{ href, label }`; un proyecto interno/privado lleva `links: []` (sin enlace roto).
+- `experience.items[]`: `{ company, role, dates, evidence }`. La UI muestra la lista; si está vacía, cae a `PendingPanel`.
+- `stack.groups[].items[]`: `{ name, level, note }`. `level` es una clave neutra (`production`, `solid`, `foundations`, `certified`, `advanced`) cuya etiqueta localizada vive en `stack.levels`; `note` es la evidencia por tecnología.
+- No rellenar con datos de ejemplo: lo que falte queda vacío y la UI lo marca como pendiente.
 - Los textos se aplanan por objeto (`t.hero`, `t.projects`, …). `CONTENT_KEY` en `App.jsx` mapea id de sección → clave de contenido.
 
 ## Boundaries and extension notes
