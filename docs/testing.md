@@ -58,12 +58,21 @@ Criterio de cierre: 0 hallazgos primarios en ambos pases. Los avisos (advisory) 
 
 Convención actual:
 
-- Ubicación: `src/__tests__/`, ficheros `*.test.jsx`.
+- Ubicación: `src/__tests__/`, ficheros `*.test.jsx` (y `*.test.js` para tests de datos).
 - Entorno: jsdom (`vitest.config.ts`) con `setupTests.js`, que stubbea `IntersectionObserver` (lo usan el rail y el observer de secciones).
-- Se asertan textos reales renderizados por la UI; el test smoke actual (`App.test.jsx`) cubre que `App` renderiza (matchea `portfolio` en la RepoBar, `content.js` → `repo.name`).
+- Se asertan textos reales renderizados por la UI y datos de `content.js`.
+
+Suite por área (cada fichero cubre una funcionalidad):
+
+- `App.test.jsx` — render de la app, idioma (ES→EN, persistencia en `localStorage`, `document.documentElement.lang`) y tema (claro→oscuro).
+- `rail.test.jsx` — el rail de commits muestra un enlace `#id` por sección, con su hash y tipo, y se traduce al cambiar de idioma.
+- `content.test.js` — paridad bilingüe: ES y EN exponen exactamente las mismas claves; coherencia de `sections`, `rail` y `links`.
+- `contact.test.jsx` — estados pendientes (LinkedIn/CV cuando `links` está vacío) y copiar email con mock de `navigator.clipboard`.
 
 Al añadir tests nuevos:
 
 1. Reutilizar el entorno jsdom y los stubs de `setupTests.js`; no duplicar stubs por fichero.
 2. Mantener `npx vitest run` en verde antes de commitear (CI lo ejecuta y bloquea el merge).
 3. Actualizar esta guía y `docs/architecture.md` si cambia el orden de verificación obligatorio.
+
+> **Nota de entorno:** si `vitest`/`build` fallan al arrancar con `Cannot find native binding` (rolldown) o `ERESOLVE` (eslint 10 vs `eslint-plugin-react` 7.37), el problema es de `node_modules`/`package.json`, no de los tests. Reinstala desde cero (`rm -rf node_modules package-lock.json && npm i`) en un entorno con versiones alineadas antes de ejecutar la suite.
