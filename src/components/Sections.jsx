@@ -43,6 +43,7 @@ export function ProjectCase({ project, t }) {
     <article className="case">
       <div className="case__head">
         <span className="case__branch">case-{project.slug}</span>
+        {project.status ? <span className="case__status">{project.status}</span> : null}
         <h3 className="case__title">{project.name}</h3>
       </div>
 
@@ -66,6 +67,19 @@ export function ProjectCase({ project, t }) {
           ))}
         </ul>
       ) : null}
+    </article>
+  )
+}
+
+export function ExperienceCase({ item }) {
+  return (
+    <article className="exp">
+      <div className="exp__head">
+        <h3 className="exp__company">{item.company}</h3>
+        <span className="exp__dates">{item.dates}</span>
+      </div>
+      <p className="exp__role">{item.role}</p>
+      <p className="exp__evidence">{item.evidence}</p>
     </article>
   )
 }

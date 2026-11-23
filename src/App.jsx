@@ -3,7 +3,7 @@ import { content, links, sections } from './content'
 import { EuskindarTheme } from './theme'
 import { RepoBar } from './components/RepoBar'
 import { CommitRail } from './components/CommitRail'
-import { PendingPanel, ProjectCase, SectionHead } from './components/Sections'
+import { PendingPanel, ProjectCase, ExperienceCase, SectionHead } from './components/Sections'
 
 const LANG_KEY = 'portfolio:lang'
 const COMMIT_TYPE = Object.fromEntries(sections.map((section) => [section.id, section.type]))
@@ -161,7 +161,9 @@ export default function App() {
                   <span>
                     {t.diff.title} / {sections[0].hash}
                   </span>
-                  <span aria-hidden="true">+04 −01</span>
+                  <span aria-hidden="true">
+                    +{String(t.diff.added.length).padStart(2, '0')} −{String(t.diff.removed.length).padStart(2, '0')}
+                  </span>
                 </div>
                 <div className="diff">
                   {t.diff.added.map((line) => (
@@ -183,10 +185,23 @@ export default function App() {
                   <span>{t.branches.count}</span>
                 </div>
                 <div className="branches">
-                  <div className="branches__empty">
-                    <p className="branches__title">{t.branches.pending}</p>
-                    <p className="branches__note">{t.branches.pendingNote}</p>
-                  </div>
+                  {t.projects.items.length ? (
+                    <ul className="branches__list">
+                      {t.projects.items.map((project) => (
+                        <li key={project.slug}>
+                          <a className="branches__link" href="#proyectos">
+                            <span className="branches__name">case-{project.slug}</span>
+                            <span className="branches__status">{project.status}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="branches__empty">
+                      <p className="branches__title">{t.branches.pending}</p>
+                      <p className="branches__note">{t.branches.pendingNote}</p>
+                    </div>
+                  )}
                   <ul className="tags">
                     {t.branches.tags.map((tag) => (
                       <li className="tag" key={tag}>
@@ -219,11 +234,19 @@ export default function App() {
 
           <section id="experiencia" className="section" aria-labelledby="experiencia-title">
             <SectionHead {...head('experiencia', 'experiencia-title')} />
-            <PendingPanel
-              badge={t.pendingBadge}
-              title={t.experience.empty}
-              note={t.experience.emptyNote}
-            />
+            {t.experience.items.length ? (
+              <div className="exp-list">
+                {t.experience.items.map((item) => (
+                  <ExperienceCase item={item} key={item.company} />
+                ))}
+              </div>
+            ) : (
+              <PendingPanel
+                badge={t.pendingBadge}
+                title={t.experience.empty}
+                note={t.experience.emptyNote}
+              />
+            )}
           </section>
 
           <section id="stack" className="section" aria-labelledby="stack-title">
@@ -234,7 +257,13 @@ export default function App() {
                   <h3 className="stack__label">{group.label}</h3>
                   <ul className="stack__items">
                     {group.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li className="stack__item" key={item.name}>
+                        <span className="stack__name">{item.name}</span>
+                        <span className="stack__level" data-level={item.level}>
+                          {t.stack.levels[item.level]}
+                        </span>
+                        {item.note ? <span className="stack__evidence">{item.note}</span> : null}
+                      </li>
                     ))}
                   </ul>
                 </div>
