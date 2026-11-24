@@ -146,7 +146,7 @@
   width: 22px;
   height: 22px;
   color: var(--ink-dim);
-  opacity: 0.55;
+  opacity: 0.75;
   transition:
     opacity 0.12s ease,
     color 0.12s ease;
@@ -167,7 +167,7 @@
 }
 
 :root[data-theme="dark"] .switch--theme [data-face="light"] {
-  opacity: 0.55;
+  opacity: 0.75;
   color: var(--ink-dim);
 }
 
@@ -178,7 +178,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .switch--theme [data-face="light"] {
-    opacity: 0.55;
+    opacity: 0.75;
     color: var(--ink-dim);
   }
 
@@ -204,6 +204,13 @@
   overflow-y: auto;
   height: 100dvh;
   scroll-timeline: --doc-scroll block;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion) {
+  .doc {
+    scroll-behavior: auto;
+  }
 }
 
 .doc__inner {
@@ -361,6 +368,11 @@
   grid-template-columns: 2rem minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.5rem 0.25rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.commit:last-child {
+  border-bottom: none;
 }
 
 .commit__dot {
@@ -428,17 +440,49 @@
 }
 
 /* Pista de la acción primaria, bajo los botones del hero */
+.actions__primary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
 .actions__hint {
-  margin-top: 0.6rem;
+  margin-top: 0;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  color: var(--ink-soft);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  line-height: 1.3;
 }
 
 .actions__hint::before {
   content: "· ";
   color: var(--blue);
+}
+
+/* S5 — spinner de carga en botón de CV */
+.btn--loading .btn__spinner {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ink-faint);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion) {
+  .btn--loading .btn__spinner {
+    animation: none;
+    border-color: var(--ink);
+    opacity: 0.5;
+  }
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -556,6 +600,27 @@
 .btn__note::before {
   content: "· ";
   color: var(--ink-faint);
+}
+
+/* S10 — icono de copiar en botón */
+.btn__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* S10 — back-to-top ligeramente destacado */
+.foot__top {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--ink-faint);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.foot__top:hover {
+  color: var(--blue);
+  border-color: var(--blue);
 }
 
 /* Paneles del primer viewport -------------------------------------------- */
@@ -786,9 +851,59 @@
 
 /* Casos (cuando existan) ------------------------------------------------- */
 
-.cases {
-  display: grid;
-  gap: 1.5rem;
+/* Carrusel de proyectos: cada slide ocupa el mismo espacio,
+   la activa se muestra con fade + translateX, las inactivas se deslizan fuera. */
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.case-wrapper {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.case-wrapper.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+.case-wrapper.inactive {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+@media (prefers-reduced-motion) {
+  .case-wrapper {
+    transition: none;
+  }
+}
+
+/* Indicador de paginación al estilo Twitter/X: barras finas redondeadas. */
+.carousel__indicators {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.indicator {
+  width: 2rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--ink-soft);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+.indicator.active {
+  background: var(--ink);
+}
+.indicator:hover {
+  background: var(--ink-dim);
+}
+.indicator.active:hover {
+  background: var(--ink);
 }
 
 .case {
@@ -1031,6 +1146,78 @@
   color: var(--ink-soft);
 }
 
+/* S9 — números decorativos grandes (ghost) + alternancia izquierda/derecha */
+.method__step {
+  position: relative;
+}
+
+.method__step--left {
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  text-align: left;
+}
+
+.method__step--right {
+  grid-template-columns: minmax(0, 1fr) 3.25rem;
+  text-align: right;
+}
+
+.method__step--right .method__n {
+  order: -1;
+}
+
+.method__step--right .method__label {
+  order: 1;
+}
+
+.method__step--right .method__text {
+  order: 2;
+}
+
+.method__n {
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  opacity: 0.12;
+  transition: opacity 0.3s ease;
+}
+
+.method__step:hover .method__n {
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion) {
+  .method__n {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .method__step--left,
+  .method__step--right {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .method__step--right .method__n {
+    order: 0;
+  }
+
+  .method__step--right .method__label {
+    order: 1;
+  }
+
+  .method__step--right .method__text {
+    order: 2;
+  }
+
+  .method__n {
+    font-size: 2.5rem;
+  }
+}
+
 /* Contacto --------------------------------------------------------------- */
 
 .section--release {
@@ -1126,6 +1313,42 @@
 
 .foot__top:hover {
   color: var(--blue);
+}
+
+/* S11 — footer compacto del sitio */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem var(--pad-x);
+  margin-top: 0;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.site-footer__sep {
+  color: var(--ink-dim);
+  opacity: 0.5;
+}
+
+.site-footer__repo {
+  color: var(--ink-soft);
+}
+
+.site-footer__year {
+  color: var(--ink-soft);
+}
+
+.site-footer__stack {
+  color: var(--ink-soft);
+}
+
+.site-footer__built {
+  color: var(--ink-dim);
 }
 
 /* Responsive ------------------------------------------------------------- */
@@ -1226,6 +1449,15 @@
   .bar__owner,
   .bar__slash {
     display: none;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .bar__crumbs {
+    flex-wrap: wrap;
   }
 
   .hero__title {

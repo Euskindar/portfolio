@@ -68,4 +68,25 @@ describe('App', () => {
       expect(document.documentElement.dataset.theme).toBe('dark')
     })
   })
+
+  describe('URL limpia (S12)', () => {
+    it('al pulsar "Ver el trabajo" no deja hash en la URL', () => {
+      renderApp()
+      const verElTrabajo = screen.getByText(content.es.hero.secondary)
+      fireEvent.click(verElTrabajo)
+
+      // La URL debe seguir siendo la base, sin hash
+      expect(window.location.hash).toBe('')
+    })
+
+    it('al pulsar un enlace del rail no deja hash en la URL', () => {
+      renderApp()
+      // El rail usa "Proyectos" como label; buscar el enlace dentro del rail
+      const rail = screen.getByRole('navigation', { name: /grafo de commits/i })
+      const railLink = rail.querySelector('a.commit')
+      fireEvent.click(railLink)
+
+      expect(window.location.hash).toBe('')
+    })
+  })
 })

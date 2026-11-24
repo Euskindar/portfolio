@@ -41,7 +41,7 @@ describe('contacto', () => {
     Object.assign(navigator, { clipboard: { writeText } })
 
     renderApp()
-    const copyButton = screen.getByRole('button', { name: /copiar direcci/i })
+    const copyButton = screen.getByRole('button', { name: /copiar email/i })
     fireEvent.click(copyButton)
 
     expect(writeText).toHaveBeenCalledWith(links.email)

@@ -4,6 +4,50 @@ import { EuskindarTheme } from './theme'
 import { RepoBar } from './components/RepoBar'
 import { CommitRail } from './components/CommitRail'
 import { PendingPanel, ProjectCase, ExperienceCase, SectionHead } from './components/Sections'
+import { Footer } from './components/Footer'
+
+// Scroll suave a secciones internas (S4 + S12). Delegado en el root para
+// que CommitRail.jsx no necesite cambios.
+function handleSectionJump(e) {
+  const target = e.target.closest('a[href^="#"]')
+  if (!target) return
+
+  const hash = target.getAttribute('href').slice(1)
+  const el = document.getElementById(hash)
+  if (!el) return
+
+  e.preventDefault()
+
+  // Respetar prefers-reduced-motion: salto instantáneo
+  const prefersReduced =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  const behavior = prefersReduced ? 'auto' : 'smooth'
+
+  el.scrollIntoView?.({ behavior, block: 'start' })
+
+  // S12 — URL limpia: borrar el hash del historial sin recargar
+  try {
+    history.replaceState(null, '', window.location.pathname + window.location.search)
+  } catch {
+    /* jsdom / entorno sin history.replaceState */
+  }
+}
+
+// S12 — al cargar, si hay hash en la URL, scrollear una vez sin dejarlo
+function scrollInitialHash() {
+  const hash = window.location.hash.slice(1)
+  if (!hash) return
+  const el = document.getElementById(hash)
+  if (!el) return
+  try {
+    el.scrollIntoView?.({ block: 'start' })
+    history.replaceState(null, '', window.location.pathname + window.location.search)
+  } catch {
+    /* jsdom / entorno sin history.replaceState */
+  }
+}
 
 const LANG_KEY = 'portfolio:lang'
 const COMMIT_TYPE = Object.fromEntries(sections.map((section) => [section.id, section.type]))
@@ -31,8 +75,10 @@ function readStoredLang() {
 export default function App() {
   const [lang, setLang] = useState(readStoredLang)
   const [activeId, setActiveId] = useState(sections[0].id)
+  const [slideIndex, setSlideIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const copyTimer = useRef(null)
+  const [cvLoading, setCvLoading] = useState(false)
   // El tema inicial lo fija public/boot.js en <html>; aquí solo se lee para el estado.
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
@@ -72,6 +118,19 @@ export default function App() {
   }, [])
 
   useEffect(() => () => clearTimeout(copyTimer.current), [])
+
+  // S12 — al montar, si la URL tiene hash, scrollear sin dejarlo
+  useEffect(() => {
+    scrollInitialHash()
+  }, [])
+
+  // S4 + S10 — delegado en el root: intercepta todos los saltos a sección
+  useEffect(() => {
+    const app = document.querySelector('.app')
+    if (!app) return
+    app.addEventListener('click', handleSectionJump)
+    return () => app.removeEventListener('click', handleSectionJump)
+  }, [])
 
   const changeLanguage = (next) => setLang(next)
   const toggleTheme = () => setTheme(EuskindarTheme.toggle())
@@ -136,15 +195,28 @@ export default function App() {
             <p className="hero__lede">{t.hero.lede}</p>
 
             <div className="actions">
-              <a className="btn btn--contact" href={`mailto:${links.email}`}>
-                {t.hero.primary} <span aria-hidden="true">→</span>
-              </a>
+              <div className="actions__primary">
+                <a className="btn btn--contact" href="#contacto">
+                  {t.hero.primary} <span aria-hidden="true">→</span>
+                </a>
+                <p className="actions__hint">{t.hero.primaryHint}</p>
+              </div>
               <a className="btn btn--solid" href="#proyectos">
                 {t.hero.secondary}
               </a>
               {links.cv ? (
-                <a className="btn" href={links.cv} download>
+                <a
+                  className={`btn${cvLoading ? ' btn--loading' : ''}`}
+                  href={links.cv}
+                  download
+                  aria-busy={cvLoading}
+                  onClick={() => {
+                    setCvLoading(true)
+                    setTimeout(() => setCvLoading(false), 1500)
+                  }}
+                >
                   {t.hero.tertiary}
+                  {cvLoading && <span className="btn__spinner" aria-hidden="true" />}
                 </a>
               ) : (
                 <span className="btn btn--muted" aria-disabled="true">
@@ -153,7 +225,6 @@ export default function App() {
                 </span>
               )}
             </div>
-            <p className="actions__hint">{t.hero.primaryHint}</p>
 
             <div className="hero__panels">
               <div className="panel">
@@ -217,10 +288,32 @@ export default function App() {
           <section id="proyectos" className="section" aria-labelledby="proyectos-title">
             <SectionHead {...head('proyectos', 'proyectos-title', t.projects.intro)} />
             {t.projects.items.length ? (
-              <div className="cases">
-                {t.projects.items.map((project) => (
-                  <ProjectCase project={project} t={t} key={project.slug} />
+              <div className="carousel">
+                {t.projects.items.map((project, index) => (
+                  <div
+                    key={project.slug}
+                    id={`case-${project.slug}`}
+                    className={`case-wrapper${index===slideIndex?' active':' inactive'}`}
+                    aria-hidden={index!==slideIndex}
+                    inert={index!==slideIndex ? '' : undefined}
+                  >
+                    <ProjectCase project={project} t={t} />
+                  </div>
                 ))}
+                <div className="carousel__indicators" role="tablist" aria-label={t.projects.title}>
+                  {t.projects.items.map((project, index) => (
+                    <button
+                      key={index}
+                      className={`indicator${index===slideIndex?' active':''}`}
+                      role="tab"
+                      aria-selected={index===slideIndex}
+                      aria-label={project.name}
+                      aria-controls={`case-${project.slug}`}
+                      tabIndex={index===slideIndex ? 0 : -1}
+                      onClick={() => setSlideIndex(index)}
+                    />
+                  ))}
+                </div>
               </div>
             ) : (
               <PendingPanel
@@ -275,9 +368,9 @@ export default function App() {
           <section id="sobre-mi" className="section" aria-labelledby="sobre-mi-title">
             <SectionHead {...head('sobre-mi', 'sobre-mi-title')} />
             <ol className="method">
-              {t.about.steps.map((step) => (
-                <li className="method__step" key={step.n}>
-                  <span className="method__n">{step.n}</span>
+              {t.about.steps.map((step, i) => (
+                <li className={`method__step${i % 2 === 0 ? ' method__step--left' : ' method__step--right'}`} key={step.n}>
+                  <span className="method__n" aria-hidden="true">{step.n}</span>
                   <div>
                     <h3 className="method__label">{step.label}</h3>
                     <p className="method__text">{step.text}</p>
@@ -297,6 +390,10 @@ export default function App() {
               </a>
               <button type="button" className="btn" onClick={copyEmail}>
                 {copied ? t.contact.copied : t.contact.copy}
+                <svg className="btn__icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
                 <span className="visually-hidden"> {links.email}</span>
               </button>
               <span role="status" aria-live="polite" className="visually-hidden">
@@ -305,14 +402,6 @@ export default function App() {
             </div>
 
             <dl className="contact__list">
-              <div className="contact__row">
-                <dt>Email</dt>
-                <dd>
-                  <a className="link" href={`mailto:${links.email}`}>
-                    {links.email}
-                  </a>
-                </dd>
-              </div>
               <div className="contact__row">
                 <dt>{t.contact.github}</dt>
                 <dd>
@@ -351,7 +440,6 @@ export default function App() {
             </dl>
 
             <footer className="foot">
-              <p>{t.contact.footer}</p>
               <a className="foot__top" href="#perfil">
                 {t.contact.backTop} <span aria-hidden="true">↑</span>
               </a>
@@ -360,6 +448,8 @@ export default function App() {
           </div>
         </main>
       </div>
+
+      <Footer t={t} />
     </div>
   )
 }

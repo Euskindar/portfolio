@@ -15,7 +15,7 @@ function ThemeGlyph({ variant }) {
       aria-hidden="true"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="2"
       strokeLinecap="round"
     >
       <circle cx="8" cy="8" r="3.2" />

@@ -29,6 +29,17 @@ describe('secciones con contenido real', () => {
       fireEvent.click(screen.getByRole('button', { name: /cambiar a ingl/i }))
       expect(screen.getByText(content.en.projects.items[0].name)).toBeInTheDocument()
     })
+
+    it('muestra un indicador por proyecto y al pulsarlo muestra ese proyecto', () => {
+      renderApp()
+      const indicators = screen.getAllByRole('tab')
+      expect(indicators.length).toBe(content.es.projects.items.length)
+      // El primer indicador está activo por defecto.
+      expect(indicators[0]).toHaveAttribute('aria-selected', 'true')
+      // Pulsar el segundo indicador muestra el segundo proyecto.
+      fireEvent.click(indicators[1])
+      expect(screen.getByText(content.es.projects.items[1].name)).toBeInTheDocument()
+    })
   })
 
   describe('experiencia', () => {
