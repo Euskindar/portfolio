@@ -14,6 +14,7 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 4. `App.jsx` resuelve el idioma (`?lang=` → `localStorage` → `es`) y el tema (lee `data-theme` de `<html>`), renderiza la barra, el rail y las seis secciones.
 5. Un `IntersectionObserver` sigue la sección visible y actualiza `activeId`; el rail refleja el estado activo con `aria-current`. El progreso del carril y los fades de sección se animan con scroll-driven animations en CSS (sin CSSOM).
 6. El cambio de idioma actualiza `content[lang]`, `document.documentElement.lang` y `document.title`, y guarda la preferencia. El conmutador de tema llama a `EuskindarTheme.toggle()` (`src/theme.js`), que alterna `data-theme`, persiste en `localStorage` y sincroniza los metas.
+7. Un manejador delegado de clics en la raíz `.app` intercepta todos los enlaces internos `a[href^="#"]` (rail, hero, ramas, contacto, footer): hace scroll suave a la sección (instantáneo con `prefers-reduced-motion`) y mantiene la URL siempre como base — sin hash persistente; si la página arranca con un hash, hace scroll único y lo limpia (`history.replaceState`).
 
 ## File map
 
@@ -22,12 +23,13 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 | `index.html` | Entrada HTML: CSP, `#root`, `<link>` a las dos hojas CSS, metadatos, dos metas `theme-color` con media, favicon y preload de fuente |
 | `public/boot.js` | Pre-pintado del tema en `<html>` antes del primer render; compartición de estado con `src/theme.js` |
 | `src/main.jsx` | Raíz React, `StrictMode`, import del CSS global |
-| `src/App.jsx` | Composición de la página, idioma, tema (estado local), observador de sección activa, copia de email |
+| `src/App.jsx` | Composición de la página, idioma, tema (estado local), observador de sección activa, carrusel de proyectos, salto suave a secciones (URL base), descarga CV con feedback, copia de email |
 | `src/theme.js` | `EuskindarTheme`: alterna `data-theme`, persiste la preferencia y sincroniza los metas `theme-color` |
 | `src/content.js` | Única fuente de contenido ES/EN, `links` (email, GitHub, LinkedIn, CV) y `sections` (id, hash, tipo, nodo) |
 | `src/components/RepoBar.jsx` | Barra de repositorio, conmutador ES/EN y switch de tema (pill de dos caras con SVG) |
 | `src/components/CommitRail.jsx` | Grafo/índice de commits con carril de progreso |
 | `src/components/Sections.jsx` | `SectionHead`, `PendingPanel`, `ProjectCase` (con badge `status`), `ExperienceCase` |
+| `src/components/Footer.jsx` | Footer técnico compacto (línea mono de repo/stack/año), presentacional |
 | `src/App.css` | Estilos de estructura y componentes |
 | `src/index.css` | `@font-face`, tokens, base, accesibilidad y reduced-motion |
 | `public/fonts/` | Archivo y Azeret Mono autoalojadas (woff2, subsets latin/latin-ext) |
