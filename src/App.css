@@ -65,7 +65,7 @@
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   line-height: 1.4;
   color: var(--ink-soft);
@@ -80,8 +80,8 @@
 /* Idioma: caras de texto; el pulgar se desplaza según data-lang del propio botón */
 .switch--lang .switch__face {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
 }
 
 .switch--lang[data-lang="es"] .switch__thumb {
@@ -162,7 +162,7 @@
 
 /* Tema: glifos más grandes y nítidos; inactiva tenue en oscuro */
 .switch--theme .switch__face {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 /* En claro la cara sólida es el sol; en oscuro, la luna */
@@ -208,6 +208,7 @@
   /* S13 — padding-top mínimo = --bar-h para que el hero__path no quede bajo la barra sticky */
   padding: clamp(var(--bar-h), 1rem + 2.4vw, 2.75rem) var(--pad-x) 0;
   overflow-y: auto;
+  overflow-x: hidden;
   height: 100dvh;
   scroll-timeline: --doc-scroll block;
   scroll-behavior: smooth;
@@ -335,7 +336,7 @@
 .rail__hint {
   margin-top: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
@@ -406,7 +407,7 @@
 .commit__hash {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.03em;
   color: var(--ink-faint);
 }
@@ -414,7 +415,7 @@
 .commit__msg {
   display: block;
   margin-top: 0.1rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -425,13 +426,27 @@
   display: block;
   margin-top: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.03em;
   color: var(--ink-soft);
 }
 
 .commit:where([data-passed="true"]:not([aria-current="true"])) .commit__msg {
   color: var(--ink-soft);
+}
+
+/* S21 — en tema claro: commit graph más visible (tamaño + contraste) */
+:root:not([data-theme='dark']) .commit__dot {
+  width: 15px;
+  height: 15px;
+}
+
+:root:not([data-theme='dark']) .commit__hash {
+  color: var(--ink-dim);
+}
+
+:root:not([data-theme='dark']) .commit__sub {
+  color: var(--ink);
 }
 
 .commit:hover .commit__msg,
@@ -455,7 +470,7 @@
 .actions__hint {
   margin-top: 0;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.04em;
   color: var(--ink-faint);
   line-height: 1.3;
@@ -503,7 +518,7 @@
   align-items: baseline;
   gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.02em;
   color: var(--ink-soft);
 }
@@ -549,7 +564,7 @@
   padding: 0.8rem 1.1rem;
   border: 1px solid var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.05em;
   color: var(--ink);
   background: transparent;
@@ -598,7 +613,7 @@
 
 .btn__note {
   font-style: normal;
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.02em;
   color: var(--orange-ink);
 }
@@ -650,7 +665,7 @@
   padding: 0.6rem 0.85rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -663,7 +678,7 @@
 .diff__line {
   padding: 0 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
   line-height: 1.75;
   white-space: pre-wrap;
 }
@@ -694,13 +709,13 @@
 }
 
 .branches__title {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
 .branches__note {
   margin-top: 0.3rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -729,13 +744,13 @@
 
 .branches__name {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   color: var(--ink);
 }
 
 .branches__status {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.03em;
   color: var(--ink-faint);
   text-align: right;
@@ -752,7 +767,7 @@
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--ink-soft);
 }
@@ -774,7 +789,7 @@
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -823,7 +838,7 @@
   border: 1px solid var(--orange);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--orange-ink);
@@ -831,7 +846,7 @@
 
 .pending__title {
   margin-top: 0.9rem;
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -839,7 +854,7 @@
 .pending__note {
   margin-top: 0.5rem;
   max-width: 34rem;
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -850,42 +865,88 @@
   padding-bottom: 0.15rem;
   border-bottom: 1px solid var(--blue);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--blue);
 }
 
 /* Casos (cuando existan) ------------------------------------------------- */
 
-/* Carrusel de proyectos: cada slide ocupa el mismo espacio,
-   la activa se muestra con fade + translateX, las inactivas se deslizan fuera. */
+/* Carrusel de proyectos: tres tarjetas visibles (anterior, activa, siguiente)
+   con la activa centrada y las vecinas asomando a los lados. */
 .carousel {
   display: grid;
-  overflow: hidden;
+  overflow: visible;
+  padding: 0 12vw;
 }
 
 .case-wrapper {
   grid-area: 1 / 1;
+  justify-self: center;
+  width: var(--case-w, 38rem);
   opacity: 0;
-  transform: translateX(20px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transform: translateX(0) scale(0.92);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Tarjeta activa: centrada, tamaño completo, visible */
 .case-wrapper.active {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateX(0) scale(1);
+  z-index: 2;
 }
-.case-wrapper.inactive {
-  opacity: 0;
-  transform: translateX(-20px);
+
+/* Tarjeta anterior (asomando izquierda): desplazada a la izquierda, reducida */
+.case-wrapper.peek-left {
+  transform: translateX(-110%) scale(0.88);
+  opacity: 0.5;
 }
+
+/* Tarjeta siguiente (asomando derecha): desplazada a la derecha, reducida */
+.case-wrapper.peek-right {
+  transform: translateX(110%) scale(0.88);
+  opacity: 0.5;
+}
+
 @media (prefers-reduced-motion) {
   .case-wrapper {
     transition: none;
   }
 }
 
+@media (max-width: 960px) {
+  .carousel {
+    padding: 0 6vw;
+  }
+  .case-wrapper.peek-left {
+    transform: translateX(-70%) scale(0.9);
+  }
+  .case-wrapper.peek-right {
+    transform: translateX(70%) scale(0.9);
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel {
+    padding: 0;
+  }
+  .case-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+  .case-wrapper.peek-left,
+  .case-wrapper.peek-right {
+    transform: translateX(0) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
 /* Indicador de paginación al estilo Twitter/X: barras finas redondeadas. */
 .carousel__indicators {
+  grid-row: 2;
+  grid-column: 1;
   display: flex;
   gap: 0.5rem;
   justify-content: center;
@@ -924,7 +985,7 @@
 
 .case__branch {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--ink-soft);
 }
@@ -935,7 +996,7 @@
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   background: var(--surface);
@@ -943,7 +1004,7 @@
 
 .case__title {
   margin-top: 0.25rem;
-  font-size: 1.4rem;
+  font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
 
@@ -961,7 +1022,7 @@
 
 .case__row dt {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -969,7 +1030,7 @@
 
 .case__row dd {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   line-height: 1.5;
 }
 
@@ -1000,28 +1061,28 @@
 }
 
 .exp__company {
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .exp__dates {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
 
 .exp__role {
   margin-top: 0.2rem;
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   color: var(--ink-dim);
 }
 
 .exp__evidence {
   margin-top: 0.35rem;
   max-width: var(--measure);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -1041,7 +1102,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -1052,7 +1113,7 @@
 .stack__items li {
   padding: 0.38rem 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--ink-dim);
 }
 
@@ -1074,7 +1135,7 @@
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-size: var(--text-3xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--level-ink, var(--ink-soft));
@@ -1103,7 +1164,7 @@
 
 .stack__evidence {
   flex-basis: 100%;
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
   color: var(--ink-faint);
 }
@@ -1111,7 +1172,7 @@
 .stack__note {
   margin-top: 1.25rem;
   max-width: var(--measure);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.01em;
   color: var(--ink-soft);
 }
@@ -1134,19 +1195,19 @@
 
 .method__n {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   color: var(--orange-ink);
 }
 
 .method__label {
-  font-size: 1.35rem;
+  font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
 
 .method__text {
   margin-top: 0.3rem;
   max-width: 38rem;
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -1166,17 +1227,25 @@
   text-align: right;
 }
 
+/* S18 — el número se posiciona absolutamente a la derecha;
+   el div de texto ocupa todo el ancho (label + text juntos). */
 .method__step--right .method__n {
-  order: 2;
+  position: absolute;
+  right: 0;
+  top: 1.1rem;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .method__step--right > div {
-  order: 1;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
 }
 
 .method__n {
   font-family: var(--font-mono);
-  font-size: 3.5rem;
+  font-size: var(--text-h1);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -1203,19 +1272,16 @@
   }
 
   .method__step--right .method__n {
-    order: 0;
+    position: static;
+    z-index: auto;
   }
 
-  .method__step--right .method__label {
-    order: 1;
-  }
-
-  .method__step--right .method__text {
-    order: 2;
+  .method__step--right > div {
+    grid-column: auto;
   }
 
   .method__n {
-    font-size: 2.5rem;
+    font-size: var(--text-h2);
   }
 }
 
@@ -1241,7 +1307,7 @@
 
 .contact__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 1rem;
   max-width: 48rem;
   margin: 2rem 0 0;
@@ -1257,7 +1323,7 @@
 
 .contact__row dt {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1265,13 +1331,13 @@
 
 .contact__row dd {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .contact__pending {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   color: var(--orange-ink);
 }
 
@@ -1303,7 +1369,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
@@ -1326,7 +1392,7 @@
   margin-top: 0;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.04em;
   color: var(--ink-faint);
 }
@@ -1407,7 +1473,7 @@
 
   .commit__msg {
     margin-top: 0;
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
   }
 
   .commit__dot {

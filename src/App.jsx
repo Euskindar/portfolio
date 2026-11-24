@@ -289,17 +289,23 @@ export default function App() {
             <SectionHead {...head('proyectos', 'proyectos-title', t.projects.intro)} />
             {t.projects.items.length ? (
               <div className="carousel">
-                {t.projects.items.map((project, index) => (
-                  <div
-                    key={project.slug}
-                    id={`case-${project.slug}`}
-                    className={`case-wrapper${index===slideIndex?' active':' inactive'}`}
-                    aria-hidden={index!==slideIndex}
-                    inert={index!==slideIndex ? '' : undefined}
-                  >
-                    <ProjectCase project={project} t={t} />
-                  </div>
-                ))}
+                {(() => {
+                  const n = t.projects.items.length;
+                  const prevIndex = (slideIndex - 1 + n) % n;
+                  const nextIndex = (slideIndex + 1) % n;
+                  const peeked = [prevIndex, slideIndex, nextIndex];
+                  const positions = ['peek-left', 'active', 'peek-right'];
+                  return peeked.map((index, i) => (
+                    <div
+                      key={t.projects.items[index].slug}
+                      id={`case-${t.projects.items[index].slug}`}
+                      className={`case-wrapper ${positions[i]}`}
+                      onClick={() => setSlideIndex(index)}
+                    >
+                      <ProjectCase project={t.projects.items[index]} t={t} />
+                    </div>
+                  ));
+                })()}
                 <div className="carousel__indicators" role="tablist" aria-label={t.projects.title}>
                   {t.projects.items.map((project, index) => (
                     <button

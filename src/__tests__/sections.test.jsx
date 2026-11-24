@@ -40,6 +40,18 @@ describe('secciones con contenido real', () => {
       fireEvent.click(indicators[1])
       expect(screen.getByText(content.es.projects.items[1].name)).toBeInTheDocument()
     })
+
+    it('muestra la tarjeta activa y las vecinas asomando (peek) en el carrusel', () => {
+      renderApp()
+      // La tarjeta activa siempre está visible.
+      expect(screen.getByText(content.es.projects.items[0].name)).toBeInTheDocument()
+      // Las tarjetas vecinas (anterior y siguiente) también se renderizan.
+      const activeIdx = 0
+      const prevIdx = (activeIdx - 1 + content.es.projects.items.length) % content.es.projects.items.length
+      const nextIdx = (activeIdx + 1) % content.es.projects.items.length
+      expect(screen.getByText(content.es.projects.items[prevIdx].name)).toBeInTheDocument()
+      expect(screen.getByText(content.es.projects.items[nextIdx].name)).toBeInTheDocument()
+    })
   })
 
   describe('experiencia', () => {

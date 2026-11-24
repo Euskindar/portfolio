@@ -95,16 +95,39 @@
   /* Estado del conmutador de tema */
   --switch-shift: 0;
 
-  /* Tipografía */
+  /* Tipografía — escala completa (S20).
+     Cada token mapea un tamaño literal usado en la app;
+     los componentes NO repiten font-size literales. */
   --font-display: 'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
   --font-mono: 'Azeret Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo,
     monospace;
 
+  /* Micro / meta: badges de nivel, estado, footer */
+  --text-3xs: 0.5625rem;
+  --text-2xs: 0.625rem;
+
+  /* Label / mono: chips, hashes, metadatos, diff */
   --text-xs: 0.6875rem;
+
+  /* Caption: líneas de diff */
+  --text-caption: 0.72rem;
+
+  /* Botones, switch, mono normal */
   --text-sm: 0.8125rem;
+
+  /* Cuerpo de texto, notas, párrafos */
   --text-base: 1rem;
+
+  /* Titulares de sección, títulos de caso, empresa */
+  --text-lg: 1.05rem;
+
+  /* Lede / cuerpo grande */
   --text-lede: clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem);
+
+  /* Titulares H2 */
   --text-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+
+  /* Titular H1 / hero */
   --text-h1: clamp(2.5rem, 1.2rem + 5.4vw, 4.625rem);
 
   /* S14 — escalado para pantallas anchas (≥1700px):
@@ -112,9 +135,13 @@
      a 125% zoom se ve adecuado. Aquí se elevan los techos de clamp()
      para que a 1440p se aproxime a esa escala (~1.2-1.25×). */
   @media (min-width: 1700px) {
+    --text-3xs: 0.625rem;
+    --text-2xs: 0.6875rem;
     --text-xs: 0.75rem;
+    --text-caption: 0.78rem;
     --text-sm: 0.875rem;
     --text-base: 1.0625rem;
+    --text-lg: 1.125rem;
     --text-lede: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem);
     --text-h2: clamp(1.75rem, 1.3rem + 2vw, 3.25rem);
     --text-h1: clamp(2.5rem, 1.2rem + 5.4vw, 5.25rem);
