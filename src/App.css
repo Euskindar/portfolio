@@ -3,7 +3,7 @@
 .app {
   min-height: 100vh;
   height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: var(--paper);
 }
 
@@ -160,6 +160,11 @@
   left: 24px;
 }
 
+/* Tema: glifos más grandes y nítidos; inactiva tenue en oscuro */
+.switch--theme .switch__face {
+  font-size: 0.875rem;
+}
+
 /* En claro la cara sólida es el sol; en oscuro, la luna */
 .switch--theme [data-face="light"] {
   opacity: 1;
@@ -167,7 +172,7 @@
 }
 
 :root[data-theme="dark"] .switch--theme [data-face="light"] {
-  opacity: 0.75;
+  opacity: 0.55;
   color: var(--ink-dim);
 }
 
@@ -178,7 +183,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .switch--theme [data-face="light"] {
-    opacity: 0.75;
+    opacity: 0.55;
     color: var(--ink-dim);
   }
 
@@ -200,7 +205,8 @@
 }
 
 .doc {
-  padding: clamp(1.75rem, 1rem + 2.4vw, 2.75rem) var(--pad-x) 0;
+  /* S13 — padding-top mínimo = --bar-h para que el hero__path no quede bajo la barra sticky */
+  padding: clamp(var(--bar-h), 1rem + 2.4vw, 2.75rem) var(--pad-x) 0;
   overflow-y: auto;
   height: 100dvh;
   scroll-timeline: --doc-scroll block;
@@ -854,13 +860,12 @@
 /* Carrusel de proyectos: cada slide ocupa el mismo espacio,
    la activa se muestra con fade + translateX, las inactivas se deslizan fuera. */
 .carousel {
-  position: relative;
+  display: grid;
   overflow: hidden;
 }
 
 .case-wrapper {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   opacity: 0;
   transform: translateX(20px);
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -1162,15 +1167,11 @@
 }
 
 .method__step--right .method__n {
-  order: -1;
-}
-
-.method__step--right .method__label {
-  order: 1;
-}
-
-.method__step--right .method__text {
   order: 2;
+}
+
+.method__step--right > div {
+  order: 1;
 }
 
 .method__n {
@@ -1180,7 +1181,7 @@
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--blue);
-  opacity: 0.12;
+  opacity: 0.35;
   transition: opacity 0.3s ease;
 }
 
@@ -1240,8 +1241,8 @@
 
 .contact__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
   max-width: 48rem;
   margin: 2rem 0 0;
 }
@@ -1438,9 +1439,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 640px) {
