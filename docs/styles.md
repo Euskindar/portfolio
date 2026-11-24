@@ -39,6 +39,25 @@ Cada `@font-face` declara `unicode-range`, así el navegador solo descarga el su
 
 Párrafos con `text-wrap: pretty`; titulares con `text-wrap: balance`. El detector de UI marca viudas y texto funcional por debajo de 11px: `--text-xs` (0.6875rem) es el suelo.
 
+### Regla de tipografía (S20)
+
+Ningún componente repite un `font-size` literal. Cada tamaño se expresa como `var(--text-*)` desde la escala definida en `:root` de `src/index.css`:
+
+| Token | Uso |
+| --- | --- |
+| `--text-3xs` | badges de nivel stack |
+| `--text-2xs` | hints, estado, footer |
+| `--text-xs` | labels, mono metadata, diff |
+| `--text-caption` | líneas de diff |
+| `--text-sm` | botones, switch, mono normal |
+| `--text-base` | cuerpo de texto, notas |
+| `--text-lg` | titulares de sección, empresa |
+| `--text-lede` | cuerpo grande |
+| `--text-h2` | titulares H2 |
+| `--text-h1` | titular H1 / hero |
+
+En `@media (min-width: 1700px)` todos se elevan proporcionalmente (~1.1-1.2×). Los `clamp()` de `lede/h2/h1` mantienen su rango mínimo; solo se eleva el techo.
+
 ## Clases
 
 Convención BEM abreviada (`bloque__elemento--variante`).
@@ -52,7 +71,7 @@ Convención BEM abreviada (`bloque__elemento--variante`).
 - Secciones: `.section`, `.section--release`, `.sec-head`, `.sec-head__meta`, `.sec-head__title`, `.sec-head__intro`.
 - Estados: `.pending`, `.pending__badge`, `.pending__title`, `.pending__note`, `.pending__action`.
 - Casos: `.cases`, `.case`, `.case__head`, `.case__branch`, `.case__status`, `.case__title`, `.case__fields`, `.case__row`, `.case__links`.
-- Carrusel: `.carousel`, `.case-wrapper` (`.active`, `.inactive`), `.carousel__indicators`, `.indicator` (`.active`).
+- Carrusel: `.carousel`, `.case-wrapper` (`.peek-left`, `.active`, `.peek-right` — la activa centrada y las vecinas asomando, clicables para activarlas), `.carousel__indicators`, `.indicator` (`.active`).
 - Experiencia: `.exp-list`, `.exp`, `.exp__head`, `.exp__company`, `.exp__dates`, `.exp__role`, `.exp__evidence`.
 - Stack y método: `.stack`, `.stack__group`, `.stack__label`, `.stack__items`, `.stack__item`, `.stack__name`, `.stack__level` (con `data-level={production|solid|foundations|certified|advanced}`), `.stack__evidence` (nota por tecnología), `.stack__note` (párrafo de sección), `.method`, `.method__step` (con `--left`/`--right` para la alternancia), `.method__n` (número grande decorativo, `aria-hidden`), `.method__label`, `.method__text`.
 - Contacto: `.contact__lede`, `.contact__actions`, `.contact__list`, `.contact__row`, `.contact__pending`, `.link`, `.foot`, `.foot__top`.
@@ -81,9 +100,9 @@ El layout no debe generar scroll horizontal. Comprobado hasta 492px de ancho CSS
 - El progreso del carril del rail y los fades de sección se animan con scroll-driven animations en CSS (`animation-timeline` sobre `.doc`); `CommitRail.jsx` ya no usa CSSOM ni `useLayoutEffect`.
 - El conmutador de tema es una pill de dos caras (`.switch`, glifos `☀`/`☾` con `currentColor`, formato portado del proyecto `github.io` por legibilidad en ambos temas); las caras activas se colorean con `--paper` sobre el pulgar `--ink`. El conmutador conserva `role="switch"` + `aria-checked`.
 - Las cadenas visibles son bilingües ES/EN y viven en `src/content.js`; los comentarios de código, en español.
-- Escalado tipográfico para PC: en `@media (min-width: 1700px)` se elevan los tokens `--text-*` (techos de `clamp()` + `xs/sm/base`) para que un 1440p al 100%≈ la escala que el usuario ve al 125% de zoom; por debajo de 1700px no cambia nada.
+- Escalado tipográfico para PC: la escala COMPLETA de tokens `--text-*` se eleva en `@media (min-width: 1700px)` (~1.1-1.2×) para que un 1440p al 100% ≈ la escala que el usuario ve al 125% de zoom; por debajo de 1700px no cambia nada. Cualquier `font-size` literal está prohibido: ver «Regla de tipografía (S20)».
 - `.app` usa `overflow: clip` (NO `hidden`): `hidden` crea contenedor de scroll programático y `scrollIntoView` desplazaba el `.app` 3.5rem, metiendo `.hero__path` bajo la barra sticky (bug 1/S13). `.doc` tiene `padding-top ≥ --bar-h` por el mismo motivo.
-- El carrusel de proyectos apila los slides con CSS grid (`.carousel { display: grid }` + `.case-wrapper { grid-area: 1/1 }`): altura = slide más alta. Nunca `position: absolute` sin altura en flujo (colapsa a 0 y desaparece en navegador; jsdom no lo ve).
+- El carrusel de proyectos apila los slides con CSS grid (`.carousel { display: grid }` + `.case-wrapper { grid-area: 1/1; justify-self: center }`): altura = tarjeta más alta. Nunca `position: absolute` sin altura en flujo (colapsa a 0 y desaparece en navegador; jsdom no lo ve). Las tarjetas vecinas asoman con `translateX(±110%) scale(.88)` (transform = layout, no animación: en `prefers-reduced-motion` solo se apaga el `transition`); `.doc` corta el desbordamiento con `overflow-x: hidden` y los indicadores van en `grid-row: 2`.
 - Los enlaces de contacto usan `grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))`: una fila en pantallas amplias y columnas fluidas según espacio, sin breakpoints frágiles.
 - El detector de Impeccable no evalúa reglas de elemento con `detect src/`; usar `detect --cdp <puerto>` contra el dev server (ver `docs/testing.md`).
 - Si cambian tokens, tipografía, breakpoints o clases, actualizar este archivo y `DESIGN.md` en el mismo cambio.
