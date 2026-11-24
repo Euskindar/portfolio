@@ -26,7 +26,7 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 | `src/App.jsx` | Composición de la página, idioma, tema (estado local), observador de sección activa, carrusel de proyectos, salto suave a secciones (URL base), descarga CV con feedback, copia de email |
 | `src/theme.js` | `EuskindarTheme`: alterna `data-theme`, persiste la preferencia y sincroniza los metas `theme-color` |
 | `src/content.js` | Única fuente de contenido ES/EN, `links` (email, GitHub, LinkedIn, CV) y `sections` (id, hash, tipo, nodo) |
-| `src/components/RepoBar.jsx` | Barra de repositorio, conmutador ES/EN y switch de tema (pill de dos caras con SVG) |
+| `src/components/RepoBar.jsx` | Barra de repositorio, conmutador ES/EN y switch de tema (pill de dos caras con glifos `☀`/`☾`) |
 | `src/components/CommitRail.jsx` | Grafo/índice de commits con carril de progreso |
 | `src/components/Sections.jsx` | `SectionHead`, `PendingPanel`, `ProjectCase` (con badge `status`), `ExperienceCase` |
 | `src/components/Footer.jsx` | Footer técnico compacto (línea mono de repo/stack/año), presentacional |

@@ -79,7 +79,11 @@ El layout no debe generar scroll horizontal. Comprobado hasta 492px de ancho CSS
 
 - El tema viaja en `data-theme` en `<html>`: `public/boot.js` lo pre-pinta (`?theme=` > `localStorage 'portfolio:theme'` > `prefers-color-scheme`) y `src/theme.js` alterna. No inyectar `<style>` ni usar el atributo `style=`: la CSP es `style-src 'self'` y los tokens viven solo en `src/index.css`. La manipulación de estilos vía CSSOM (`el.style.setProperty`) sí está permitida.
 - El progreso del carril del rail y los fades de sección se animan con scroll-driven animations en CSS (`animation-timeline` sobre `.doc`); `CommitRail.jsx` ya no usa CSSOM ni `useLayoutEffect`.
-- El conmutador de tema es una pill de dos caras (`.switch`, sol/luna SVG con `currentColor`); las caras activas se colorean con `--paper` sobre el pulgar `--ink`. Iconos siempre dibujados, nunca glifos Unicode.
+- El conmutador de tema es una pill de dos caras (`.switch`, glifos `☀`/`☾` con `currentColor`, formato portado del proyecto `github.io` por legibilidad en ambos temas); las caras activas se colorean con `--paper` sobre el pulgar `--ink`. El conmutador conserva `role="switch"` + `aria-checked`.
 - Las cadenas visibles son bilingües ES/EN y viven en `src/content.js`; los comentarios de código, en español.
+- Escalado tipográfico para PC: en `@media (min-width: 1700px)` se elevan los tokens `--text-*` (techos de `clamp()` + `xs/sm/base`) para que un 1440p al 100%≈ la escala que el usuario ve al 125% de zoom; por debajo de 1700px no cambia nada.
+- `.app` usa `overflow: clip` (NO `hidden`): `hidden` crea contenedor de scroll programático y `scrollIntoView` desplazaba el `.app` 3.5rem, metiendo `.hero__path` bajo la barra sticky (bug 1/S13). `.doc` tiene `padding-top ≥ --bar-h` por el mismo motivo.
+- El carrusel de proyectos apila los slides con CSS grid (`.carousel { display: grid }` + `.case-wrapper { grid-area: 1/1 }`): altura = slide más alta. Nunca `position: absolute` sin altura en flujo (colapsa a 0 y desaparece en navegador; jsdom no lo ve).
+- Los enlaces de contacto usan `grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))`: una fila en pantallas amplias y columnas fluidas según espacio, sin breakpoints frágiles.
 - El detector de Impeccable no evalúa reglas de elemento con `detect src/`; usar `detect --cdp <puerto>` contra el dev server (ver `docs/testing.md`).
 - Si cambian tokens, tipografía, breakpoints o clases, actualizar este archivo y `DESIGN.md` en el mismo cambio.
