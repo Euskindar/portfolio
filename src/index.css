@@ -57,20 +57,21 @@
 /* Tokens y base. Las decisiones visuales viven aquí; los componentes no repiten literales. */
 
 :root {
-  /* Superficie: papel tintado, no blanco de plantilla */
-  --paper: #f7f6f2;
-  --paper-sunk: #f2f0ea;
+  /* Superficie: papel tintado, no blanco de plantilla.
+     Rampa Stone del tema claro: 50 papel, 100 inset, blanco elevado. */
+  --paper: #fbf6ed;
+  --paper-sunk: #efebe2;
   --surface: #ffffff;
 
-  /* Tinta */
-  --ink: #111111;
-  --ink-dim: #4c4f49;
-  --ink-soft: #5a5d57;
-  --ink-faint: #6b6e67;
+  /* Tinta — escalera Stone 900/800/700/600 (todas AA sobre --paper) */
+  --ink: #27241d;
+  --ink-dim: #3d3a33;
+  --ink-soft: #56524b;
+  --ink-faint: #6f6b63;
 
-  /* Reglas */
-  --rule: #d7d5cd;
-  --rule-soft: #e2e0d8;
+  /* Reglas — 200/100; las fuertes 400 y las de trazo discontinuo 300 */
+  --rule: #dad6cd;
+  --rule-soft: #efebe2;
 
   /* Roles de color con semántica fija */
   --blue: #2457d6;
@@ -88,9 +89,9 @@
      y el gris de nodos pendientes */
   --on-accent: #ffffff;
   --green-strong: #245f45;
-  --rule-strong: #b9b7ae;
-  --rule-dash: #c3c1b8;
-  --blueprint: #9a9d96;
+  --rule-strong: #a5a199;
+  --rule-dash: #c1bdb5;
+  --blueprint: #a5a199;
 
   /* Estado del conmutador de tema */
   --switch-shift: 0;

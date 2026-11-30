@@ -29,5 +29,13 @@ export default defineConfig({
     target: 'es2020',
     minify: 'esbuild',
     chunkSizeWarningLimit: 500
+  },
+  // WSL2 monta F: como 9p, que no propaga inotify: sin polling el HMR no
+  // detecta cambios hasta reiniciar el server. Solo afecta a `npm run dev`.
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 300
+    }
   }
 });

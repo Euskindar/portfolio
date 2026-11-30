@@ -3,7 +3,7 @@
 // Sin CSS inyectado: los tokens viven en src/index.css (CSP: style-src 'self').
 (() => {
   const THEMES = ['light', 'dark']
-  const COLORS = { light: '#f7f6f2', dark: '#161712' }
+  const COLORS = { light: '#fbf6ed', dark: '#161712' }
   const KEY = 'portfolio:theme'
 
   function read(key) {

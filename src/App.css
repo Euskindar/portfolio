@@ -152,11 +152,13 @@
     color 0.12s ease;
 }
 
-.switch__face[data-face="light"] {
+.switch__face[data-face="light"],
+.switch__face[data-face="es"] {
   left: 2px;
 }
 
-.switch__face[data-face="dark"] {
+.switch__face[data-face="dark"],
+.switch__face[data-face="en"] {
   left: 24px;
 }
 

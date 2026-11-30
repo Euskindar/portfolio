@@ -2,7 +2,7 @@
 // El estado inicial lo fija public/boot.js antes del primer pintado; aquí solo
 // toca el documento en el evento del usuario. Los tokens viven en src/index.css.
 const THEME_KEY = 'portfolio:theme'
-const COLORS = { light: '#f7f6f2', dark: '#161712' }
+const COLORS = { light: '#fbf6ed', dark: '#161712' }
 
 export const EuskindarTheme = {
   key: THEME_KEY,

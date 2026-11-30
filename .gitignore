@@ -33,3 +33,7 @@ dist-ssr
 # Open Code Review output
 review.json
 .atl/
+
+# Briefing material (local reference, never committed)
+INSTRUCCIONES_PORTFOLIO.docx
+INSTRUCCIONES_PORTFOLIO.pdf

@@ -25,6 +25,8 @@ Lint focalizado: `npx eslint src/App.jsx`.
 
 Con `npm run dev`, verificar:
 
+- HMR: al editar `src/*.css` o `src/*.jsx`, el navegador aplica el cambio sin recargar. Si no lo hace, revisar el punto de `vite.config.js` en «Gotchas de entorno».
+
 - La home carga sin errores de consola y muestra la barra, el rail y las seis secciones.
 - El rail marca la sección visible (`aria-current`) y el carril se rellena al hacer scroll.
 - El conmutador ES/EN cambia todo el texto, `document.title` y `document.documentElement.lang`; la preferencia persiste al recargar.
@@ -38,6 +40,10 @@ Con `npm run dev`, verificar:
 ## UI review gate
 
 Antes de commitear cambios visibles: `/design-review` y hallazgos P0–P3 en el resumen.
+
+## Gotchas de entorno
+
+- **HMR en WSL sobre `F:`** — el repositorio vive en un montaje `9p` (`df -T .`), que no propaga eventos `inotify`. Sin polling, Vite no detecta ediciones y parece que "el HMR no funciona" hasta reiniciar el server. `vite.config.js` declara `server.watch.usePolling: true` con `interval: 300` solo para `npm run dev`; no afecta al build. Si el árbol creciera mucho, subir el intervalo antes que desactivarlo. `npm run dev -- --force` re-optimiza dependencias cuando hace falta una recarga limpia.
 
 El detector por ficheros (`detect src/`) **no cubre reglas de elemento** (tamaño de texto, viudas, contraste medido). Para eso, escanear el dev server por CDP:
 

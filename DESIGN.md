@@ -2,15 +2,15 @@
 name: Commit Graph Ledger
 description: Un portfolio leído como repositorio: el grafo de commits es la navegación y cada afirmación es un diff con evidencia.
 colors:
-  paper: "#f7f6f2"
-  paper-sunk: "#f2f0ea"
+  paper: "#fbf6ed"
+  paper-sunk: "#efebe2"
   surface: "#ffffff"
-  ink: "#111111"
-  ink-dim: "#4c4f49"
-  ink-soft: "#5a5d57"
-  ink-faint: "#6b6e67"
-  rule: "#d7d5cd"
-  rule-soft: "#e2e0d8"
+  ink: "#27241d"
+  ink-dim: "#3d3a33"
+  ink-soft: "#56524b"
+  ink-faint: "#6f6b63"
+  rule: "#dad6cd"
+  rule-soft: "#efebe2"
   structure-blue: "#2457d6"
   merge-green: "#2e7d5b"
   attention-orange: "#d94f2b"
@@ -136,11 +136,13 @@ Tres roles semánticos, no decorativos. Un color aquí significa algo fijo en to
 - **Merge green `#2e7d5b`** — evidencia entregada: un nodo de commit cuyo contenido ya está publicado, las líneas `+` del diff y la acción primaria de contacto. Es el verde de «esto está fusionado». Un commit de tipo `fix` que sigue pendiente usa naranja: el color codifica el estado, no el tipo.
 - **Attention orange `#d94f2b`** — el nodo de apertura y de release, y todo lo que falta. Para texto sobre papel se usa `attention-orange-ink #b03c1d`; el tono puro solo se emplea en nodos, badges y filetes de 1px, donde no hay que leerlo.
 
-**Neutros:** papel tintado `#f7f6f2` como suelo, hundido `#f2f0ea` para el rail y los estados pendientes, blanco `#ffffff` solo dentro de paneles. Tinta `#111111`; tres niveles de apoyo: `ink-dim #4c4f49`, `ink-soft #5a5d57`, `ink-faint #6b6e67`, todos ≥ 4.5:1 sobre papel. Las reglas son `#d7d5cd` y `#e2e0d8`.
+**Neutros:** el tema claro se construye sobre una rampa **Stone** cálida de nueve pasos (50 → 900), elegida por el usuario para suavizar la vista hacia tonos café. Papel `stone-50 #fbf6ed` como suelo, hundido `stone-100 #efebe2` para el rail, los inset y los estados pendientes, blanco `#ffffff` solo dentro de paneles. Tinta `stone-900 #27241d`, con tres niveles de apoyo en la misma rampa: `ink-dim stone-800 #3d3a33` (10.5:1 sobre papel), `ink-soft stone-700 #56524b` (7.2:1) e `ink-faint stone-600 #6f6b63` (4.9:1), todos ≥ 4.5:1. Las reglas son `stone-200 #dad6cd` y `stone-100 #efebe2`; las fuertes usan `stone-400 #a5a199`, los trazos discontinuos `stone-300 #c1bdb5` y el gris de nodos pendientes `stone-400 #a5a199`.
+
+La rampa es la fuente de verdad cromática del tema claro: cualquier neutro nuevo debe salir de ella, no de un literal. Los acentos semánticos (azul, verde, naranja) y los tintes de diff **no** pertenecen a la rampa y se mantienen sin cambios, porque codifican significado y no atmósfera.
 
 **Diff:** `#e5f1e8`/`#1f5b3e` para añadidos y `#fbe7e2`/`#8a2f1a` para eliminados. Tintes suaves, nunca saturados: se leen como tinta de revisión, no como alertas.
 
-Con modo oscuro: el papel es una decisión, pero el tema completo es invertido cuando se activa. Es el estrato oscuro heredado de `euskindar.github.io`: papel grafito `#161712`, hundido `#101109`, superficie de panel `#1b1c15`; tinta cálida `#f2f0ea` con niveles `ink-dim #c9c7bd`, `ink-soft #a9a79d`, `ink-faint #8b8980` (todos ≥ 4.5:1 sobre grafito); reglas `#33342c`/`#26271f` y trazos de control `#4a4b43`/`#3f4038`. Los acentos se aclaran para mantener AA sobre fondo oscuro: azul `#6f9bff`, verde `#4fbb8b`, naranja `#ff7a52` con `orange-ink #ff9a78`. La tinta sobre color sólido pasa a oscura (`on-accent #0e0f0b`), el hover verde a `#6acb9f` y el gris de nodos pendientes a `#5c5e54`. Los diff se hunden en vez de aclararse: `#1a2c22`/`#6acb9f` para añadidos y `#2c1b14`/`#ff9a78` para eliminados. El conmutador es una pill de dos caras (sol/luna dibujados; cara activa sólida, inactiva fantasma) y el estado viaja en `data-theme` en `<html>`, con `?theme=`, `localStorage` y `prefers-color-scheme` como prioridad.
+Con modo oscuro: la rampa Stone es exclusiva del tema claro y el oscuro no deriva de ella; conserva su propio estrato, invertido cuando se activa. Es el estrato oscuro heredado de `euskindar.github.io`: papel grafito `#161712`, hundido `#101109`, superficie de panel `#1b1c15`; tinta cálida `#f2f0ea` con niveles `ink-dim #c9c7bd`, `ink-soft #a9a79d`, `ink-faint #8b8980` (todos ≥ 4.5:1 sobre grafito); reglas `#33342c`/`#26271f` y trazos de control `#4a4b43`/`#3f4038`. Los acentos se aclaran para mantener AA sobre fondo oscuro: azul `#6f9bff`, verde `#4fbb8b`, naranja `#ff7a52` con `orange-ink #ff9a78`. La tinta sobre color sólido pasa a oscura (`on-accent #0e0f0b`), el hover verde a `#6acb9f` y el gris de nodos pendientes a `#5c5e54`. Los diff se hunden en vez de aclararse: `#1a2c22`/`#6acb9f` para añadidos y `#2c1b14`/`#ff9a78` para eliminados. El conmutador es una pill de dos caras (sol/luna dibujados; cara activa sólida, inactiva fantasma) y el estado viaja en `data-theme` en `<html>`, con `?theme=`, `localStorage` y `prefers-color-scheme` como prioridad.
 
 ## Typography
 
