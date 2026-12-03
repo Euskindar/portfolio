@@ -24,23 +24,9 @@ export const EuskindarTheme = {
       document.startViewTransition &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      const cx = window.innerWidth / 2
-      const cy = window.innerHeight / 2
-      const maxRadius = Math.hypot(window.innerWidth, window.innerHeight)
-
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${cx}px ${cy}px)`,
-            `circle(${maxRadius}px at ${cx}px ${cy}px)`,
-          ],
-        },
-        {
-          duration: 500,
-          easing: 'ease-in-out',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      )
+      document.startViewTransition(() => {
+        document.documentElement.dataset.theme = next
+      })
     }
 
     document.documentElement.dataset.theme = next
