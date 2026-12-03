@@ -3,7 +3,7 @@
 // toca el documento en el evento del usuario. Los tokens viven en src/index.css.
 //
 // Animación: View Transition API con círculo que se expande desde el centro
-// del botón de conmutación. Se respeta prefers-reduced-motion.
+// de la pantalla. Se respeta prefers-reduced-motion.
 const THEME_KEY = 'portfolio:theme'
 const COLORS = { light: '#fbf6ed', dark: '#161712' }
 
@@ -18,13 +18,12 @@ export const EuskindarTheme = {
   toggle(ref) {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
 
-    // Animación View Transition API: círculo que se expande desde el centro del botón.
+    // Animación View Transition API: círculo desde el centro de la pantalla.
     if (
       ref &&
       document.startViewTransition &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      // Círculo desde el centro de la pantalla, no desde el botón.
       const cx = window.innerWidth / 2
       const cy = window.innerHeight / 2
       const maxRadius = Math.hypot(window.innerWidth, window.innerHeight)

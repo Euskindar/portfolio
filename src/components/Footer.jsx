@@ -1,5 +1,4 @@
-// Footer ligero: línea discreta con meta del repositorio y licencia.
-// No inventa datos personales ni afirmaciones verificables.
+// Footer discreto: meta del repositorio y licencia. Sin datos personales inventados.
 
 export function Footer({ t }) {
   return (

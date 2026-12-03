@@ -4,8 +4,8 @@ import { SectionHead, PendingPanel, ProjectCase } from './Sections'
 // Carrusel en capas: cartas apiladas con efecto de profundidad (size + blur).
 // Autoplay con línea de progreso, rebote elástico entre cartas, flechas,
 // arrastre, rueda y teclas.
-const AUTOPLAY_INTERVAL = 6000 // ms
-const SPRING_DURATION = 520 // ms (con overshoot)
+const AUTOPLAY_INTERVAL = 6000
+const SPRING_DURATION = 520
 
 export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
   const n = t.projects.items.length
@@ -27,7 +27,6 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
     }
   }, [slideIndex])
 
-  // Autoplay con línea de progreso
   const advance = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % n)
     setProgress(0)
@@ -36,11 +35,9 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
   const goTo = useCallback((index) => {
     setActiveIndex(index)
     setProgress(0)
-    // Sincronizar con la prop
     setSlideIndex(index)
   }, [setSlideIndex])
 
-  // Autoplay con línea de progreso
   useEffect(() => {
     if (!isAutoplay || n < 2) return
 
@@ -60,7 +57,6 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
     return () => cancelAnimationFrame(progressTimerRef.current)
   }, [isAutoplay, advance, n])
 
-  // Timer de avance
   useEffect(() => {
     if (!isAutoplay || n < 2) return
     autoplayTimerRef.current = setTimeout(() => {
@@ -69,7 +65,6 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
     return () => clearTimeout(autoplayTimerRef.current)
   }, [isAutoplay, advance, n])
 
-  // Teclado
   useEffect(() => {
     const handler = (e) => {
       if (e.key === 'ArrowLeft') {
@@ -88,7 +83,6 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
     return () => window.removeEventListener('keydown', handler)
   }, [n, advance])
 
-  // Arrastre (drag)
   const handlePointerDown = (e) => {
     if (e.target.closest('.indicator')) return
     setDragStart({ x: e.clientX, index: activeIndex })
@@ -114,11 +108,9 @@ export function ProjectsSection({ head, slideIndex, setSlideIndex, t }) {
 
   // Rueda del ratón: desactivada (el usuario pidió navegación solo con clics/flechas)
 
-  // Posiciones para las cartas: [prev, active, next]
   const prevIndex = (activeIndex - 1 + n) % n
   const nextIndex = (activeIndex + 1) % n
 
-  // Mapeo de índice a posición visual (para el efecto de capas)
   const indexToPosition = (idx) => {
     if (idx === activeIndex) return 'active'
     if (idx === prevIndex) return 'peek-left'

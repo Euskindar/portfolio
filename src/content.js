@@ -425,7 +425,6 @@ export const content = {
   },
 }
 
-// Enlaces y disponibilidad de evidencia. Independiente del idioma.
 export const links = {
   github,
   email,
@@ -433,7 +432,6 @@ export const links = {
   cv,
 }
 
-// Nodos del grafo: orden de lectura y ancla de cada sección.
 export const sections = [
   { id: 'perfil', hash: 'a1f9c2e', type: 'feat', node: 'orange' },
   { id: 'proyectos', hash: 'b7d41aa', type: 'feat', node: 'blue' },

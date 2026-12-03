@@ -11,8 +11,7 @@ import { AboutSection } from './components/AboutSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 
-// Scroll suave a secciones internas (S4 + S12). Delegado en el root para
-// que CommitRail.jsx no necesite cambios.
+// Delegado en el root: intercepta todos los saltos a sección sin que CommitRail.jsx necesite cambios.
 function handleSectionJump(e) {
   const target = e.target.closest('a[href^="#"]')
   if (!target) return
@@ -23,7 +22,7 @@ function handleSectionJump(e) {
 
   e.preventDefault()
 
-  // Respetar prefers-reduced-motion: salto instantáneo
+  // Salto instantáneo si el usuario prefiere reducir movimiento.
   const prefersReduced =
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,7 +31,6 @@ function handleSectionJump(e) {
 
   el.scrollIntoView?.({ behavior, block: 'start' })
 
-  // S12 — URL limpia: borrar el hash del historial sin recargar
   try {
     history.replaceState(null, '', window.location.pathname + window.location.search)
   } catch {
@@ -40,7 +38,7 @@ function handleSectionJump(e) {
   }
 }
 
-// S12 — al cargar, si hay hash en la URL, scrollear una vez sin dejarlo
+// Al cargar, si hay hash en la URL, scrollear una vez sin dejarlo.
 function scrollInitialHash() {
   const hash = window.location.hash.slice(1)
   if (!hash) return
@@ -66,7 +64,7 @@ const CONTENT_KEY = {
 }
 
 function readStoredLang() {
-  // `?lang=en` permite compartir la versión inglesa sin depender del almacenamiento
+  // `?lang=en` permite compartir la versión inglesa sin depender del almacenamiento.
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
   if (fromUrl === 'en' || fromUrl === 'es') return fromUrl
 
@@ -125,12 +123,12 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(copyTimer.current), [])
 
-  // S12 — al montar, si la URL tiene hash, scrollear sin dejarlo
+  // Al montar, si la URL tiene hash, scrollear sin dejarlo.
   useEffect(() => {
     scrollInitialHash()
   }, [])
 
-  // S4 + S10 — delegado en el root: intercepta todos los saltos a sección
+  // Delegado en el root: intercepta todos los saltos a sección.
   useEffect(() => {
     const app = document.querySelector('.app')
     if (!app) return
