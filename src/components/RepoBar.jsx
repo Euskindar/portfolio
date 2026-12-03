@@ -1,5 +1,8 @@
+import { useRef } from 'react'
+
 export function RepoBar({ t, lang, onLanguageChange, commitCount, theme, onThemeChange }) {
   const isDark = theme === 'dark'
+  const themeToggleRef = useRef(null)
 
   return (
     <header className="bar">
@@ -35,11 +38,12 @@ export function RepoBar({ t, lang, onLanguageChange, commitCount, theme, onTheme
 
       <button
         type="button"
+        ref={themeToggleRef}
         className="switch switch--theme"
         role="switch"
         aria-checked={isDark}
         aria-label={t.themeToggleLabel(isDark)}
-        onClick={onThemeChange}
+        onClick={() => onThemeChange(themeToggleRef.current)}
       >
         <span className="switch__thumb" aria-hidden="true" />
         <span className="switch__face" data-face="light" aria-hidden="true">

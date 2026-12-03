@@ -89,7 +89,6 @@ describe('ProjectsSection', () => {
 
     it('los indicadores tienen aria-controls apuntando al caso', () => {
       renderProjectsSection()
-      const indicators = screen.getAllByRole('tab')
       for (const project of content.es.projects.items) {
         const indicator = screen.getByRole('tab', { name: project.name })
         expect(indicator).toHaveAttribute('aria-controls', `case-${project.slug}`)

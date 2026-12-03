@@ -1,4 +1,4 @@
-// Footer compacto: línea mono con meta del repositorio.
+// Footer ligero: línea discreta con meta del repositorio y licencia.
 // No inventa datos personales ni afirmaciones verificables.
 
 export function Footer({ t }) {
@@ -12,6 +12,8 @@ export function Footer({ t }) {
       <span className="site-footer__stack">{t.footerStack}</span>
       <span className="site-footer__sep" aria-hidden="true">·</span>
       <span className="site-footer__built">{t.footerBuilt}</span>
+      <span className="site-footer__sep" aria-hidden="true">·</span>
+      <span className="site-footer__license">MIT</span>
     </footer>
   )
 }

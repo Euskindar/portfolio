@@ -83,6 +83,7 @@ export default function App() {
   const [slideIndex, setSlideIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const copyTimer = useRef(null)
+  const themeToggleRef = useRef(null)
   const [cvLoading, setCvLoading] = useState(false)
   // El tema inicial lo fija public/boot.js en <html>; aquí solo se lee para el estado.
   const [theme, setTheme] = useState(() =>
@@ -138,7 +139,7 @@ export default function App() {
   }, [])
 
   const changeLanguage = (next) => setLang(next)
-  const toggleTheme = () => setTheme(EuskindarTheme.toggle())
+  const toggleTheme = () => setTheme(EuskindarTheme.toggle(themeToggleRef.current))
 
   const copyEmail = async () => {
     try {
@@ -214,11 +215,11 @@ export default function App() {
               copied={copied}
               copyEmail={copyEmail}
             />
+
+            <Footer t={t} />
           </div>
         </main>
       </div>
-
-      <Footer t={t} />
     </div>
   )
 }

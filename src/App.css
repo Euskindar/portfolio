@@ -274,9 +274,10 @@
     }
   }
 
-  /* Todos los commits inactivos están opacos; solo el activo brilla */
+  /* Rail totalmente opaco; solo el activo brilla con azul.
+     Los inactivos usan el tono de color actual (no atenuado). */
   .commit {
-    opacity: 0.55;
+    opacity: 1;
   }
 
   .commit__dot {
@@ -287,9 +288,7 @@
   .commit__hash,
   .commit__msg,
   .commit__sub {
-    opacity: 0.6;
     transition:
-      opacity 0.2s ease,
       color 0.2s ease;
   }
 
@@ -382,6 +381,11 @@
 
 .commit:last-child {
   border-bottom: none;
+}
+
+/* Secciones inactivas: opacidad reducida para dar protagonismo a la activa */
+.commit--inactive .commit__msg {
+  opacity: 0.45;
 }
 
 .commit__dot {
@@ -505,6 +509,39 @@
     animation: none;
     border-color: var(--ink);
     opacity: 0.5;
+  }
+}
+
+/* View Transition API: círculo que se expande desde el centro del botón de tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: fade-out 0.5s ease-in-out;
+}
+
+::view-transition-new(root) {
+  animation: fade-in 0.5s ease-in-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -874,47 +911,58 @@
 
 /* Casos (cuando existan) ------------------------------------------------- */
 
-/* Carrusel de proyectos: tres tarjetas visibles (anterior, activa, siguiente)
-   con la activa centrada y las vecinas asomando a los lados. */
+/* Carrusel en capas: cartas apiladas con efecto de profundidad (size + blur).
+   Autoplay con línea de progreso, rebote elástico entre cartas, flechas,
+   arrastre, rueda y teclas. */
 .carousel {
+  position: relative;
   display: grid;
   overflow: visible;
   padding: 0 12vw;
+  min-height: 42rem;
+  touch-action: pan-y;
 }
 
 .case-wrapper {
   grid-area: 1 / 1;
   justify-self: center;
   width: var(--case-w, 38rem);
-  opacity: 0;
-  transform: translateX(0) scale(0.92);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 /* Tarjeta activa: centrada, tamaño completo, visible */
 .case-wrapper.active {
   opacity: 1;
-  transform: translateX(0) scale(1);
   z-index: 2;
 }
 
-/* Tarjeta anterior (asomando izquierda): desplazada a la izquierda, reducida */
+/* Tarjeta anterior (asomando izquierda): desplazada a la izquierda, reducida, borrosa */
 .case-wrapper.peek-left {
-  transform: translateX(-110%) scale(0.88);
-  opacity: 0.5;
+  opacity: 0.6;
+  z-index: 1;
 }
 
-/* Tarjeta siguiente (asomando derecha): desplazada a la derecha, reducida */
+/* Tarjeta siguiente (asomando derecha): desplazada a la derecha, reducida, borrosa */
 .case-wrapper.peek-right {
-  transform: translateX(110%) scale(0.88);
-  opacity: 0.5;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* Cartas ocultas (fuera del stack) */
+.case-wrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion) {
   .case-wrapper {
-    transition: none;
+    transition: none !important;
+    filter: none !important;
   }
 }
 
@@ -933,6 +981,7 @@
 @media (max-width: 640px) {
   .carousel {
     padding: 0;
+    min-height: 36rem;
   }
   .case-wrapper {
     width: 100%;
@@ -943,6 +992,23 @@
     transform: translateX(0) scale(0.95);
     opacity: 0.7;
   }
+}
+
+/* Línea de progreso del autoplay */
+.carousel__progress {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.carousel__progress-bar {
+  height: 3px;
+  width: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: width 0.1s linear;
 }
 
 /* Indicador de paginación al estilo Twitter/X: barras finas redondeadas. */
@@ -972,6 +1038,64 @@
 }
 .indicator.active:hover {
   background: var(--ink);
+}
+
+/* Flechas de navegación */
+.carousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  z-index: 10;
+}
+
+.carousel__nav:hover {
+  border-color: var(--ink);
+  background: var(--paper-sunk);
+}
+
+.carousel__nav--prev {
+  left: calc(var(--pad-x) - 1rem);
+}
+
+.carousel__nav--next {
+  right: calc(var(--pad-x) - 1rem);
+}
+
+/* Botón de autoplay */
+.carousel__autoplay {
+  position: absolute;
+  bottom: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel__autoplay:hover {
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .case {

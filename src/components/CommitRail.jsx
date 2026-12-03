@@ -16,7 +16,7 @@ export function CommitRail({ t, sections, activeId }) {
           return (
             <li key={section.id}>
               <a
-                className="commit"
+                className={`commit${active ? '' : ' commit--inactive'}`}
                 href={`#${section.id}`}
                 aria-current={active ? 'true' : undefined}
                 data-passed={passed ? 'true' : 'false'}
