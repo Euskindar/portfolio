@@ -76,6 +76,15 @@ Suite por área (cada fichero cubre una funcionalidad):
 - `contact.test.jsx` — estados pendientes (LinkedIn/CV cuando `links` está vacío) y copiar email con mock de `navigator.clipboard` (botón "Copiar email" / "Copy email").
 - `sections.test.jsx` — contenido real renderizado: proyectos (nombre + badge `status`, traducción, carrusel con un indicador por proyecto), experiencia (empresa/rol/fechas) y stack (etiquetas de nivel localizadas + nota de evidencia).
 
+Tests de componentes (nivel unitario, cada sección como componente independiente):
+
+- `HeroSection.test.jsx` — título del perfil (split por `<br />`), path del repositorio, enlaces a contacto/proyectos, botón CV, spinner de carga, panel diff, ramas de proyectos y etiquetas.
+- `ProjectsSection.test.jsx` — encabezado, botones del carrusel, indicadores (`role="tab"`), peek de tarjetas vecinas, estado pendiente, accesibilidad (aria-label en indicadores) y traducción ES/EN.
+- `ExperienceSection.test.jsx` — encabezado, entradas por puesto (empresa/rol/fechas), estado pendiente y traducción ES/EN.
+- `StackSection.test.jsx` — encabezado, etiquetas de nivel localizadas, tecnologías con nota de evidencia, nivel por tecnología (verificado con `data-level`) y traducción ES/EN.
+- `AboutSection.test.jsx` — encabezado, pasos del método (número, etiqueta, texto), alternancia `method__step--left`/`--right` y traducción ES/EN.
+- `ContactSection.test.jsx` — encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, estado pendiente de CV, botón "volver al inicio del historial" y traducción ES/EN.
+
 > Las suites JSX requieren `@testing-library/dom` (peer dependency de `@testing-library/react`); debe estar instalada explícitamente. Las interacciones usan `fireEvent` (envuelve en `act`), no `.click()` nativo, para que React 19 vuelque el estado.
 
 Al añadir tests nuevos:

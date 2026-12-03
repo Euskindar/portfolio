@@ -3,7 +3,12 @@ import { content, links, sections } from './content'
 import { EuskindarTheme } from './theme'
 import { RepoBar } from './components/RepoBar'
 import { CommitRail } from './components/CommitRail'
-import { PendingPanel, ProjectCase, ExperienceCase, SectionHead } from './components/Sections'
+import { HeroSection } from './components/HeroSection'
+import { ProjectsSection } from './components/ProjectsSection'
+import { ExperienceSection } from './components/ExperienceSection'
+import { StackSection } from './components/StackSection'
+import { AboutSection } from './components/AboutSection'
+import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 
 // Scroll suave a secciones internas (S4 + S12). Delegado en el root para
@@ -179,278 +184,36 @@ export default function App() {
 
         <main className="doc">
           <div className="doc__inner">
-            <section id="perfil" className="hero" aria-labelledby="perfil-title">
-            <p className="hero__path">
-              <span>{t.hero.path}</span>
-              <span className="hero__path-sep" aria-hidden="true">
-                /
-              </span>
-              <span className="hero__path-file">{t.repo.file}</span>
-            </p>
-            <h1 className="hero__title" id="perfil-title">
-              {t.hero.title[0]}
-              <br />
-              {t.hero.title[1]}
-            </h1>
-            <p className="hero__lede">{t.hero.lede}</p>
+            <HeroSection t={t} cvLoading={cvLoading} setCvLoading={setCvLoading} />
 
-            <div className="actions">
-              <div className="actions__primary">
-                <a className="btn btn--contact" href="#contacto">
-                  {t.hero.primary} <span aria-hidden="true">→</span>
-                </a>
-                <p className="actions__hint">{t.hero.primaryHint}</p>
-              </div>
-              <a className="btn btn--solid" href="#proyectos">
-                {t.hero.secondary}
-              </a>
-              {links.cv ? (
-                <a
-                  className={`btn${cvLoading ? ' btn--loading' : ''}`}
-                  href={links.cv}
-                  download
-                  aria-busy={cvLoading}
-                  onClick={() => {
-                    setCvLoading(true)
-                    setTimeout(() => setCvLoading(false), 1500)
-                  }}
-                >
-                  {t.hero.tertiary}
-                  {cvLoading && <span className="btn__spinner" aria-hidden="true" />}
-                </a>
-              ) : (
-                <span className="btn btn--muted" aria-disabled="true">
-                  {t.hero.tertiary}
-                  <em className="btn__note">{t.hero.cvUnavailable}</em>
-                </span>
-              )}
-            </div>
+            <ProjectsSection
+              head={head('proyectos', 'proyectos-title', t.projects.intro)}
+              slideIndex={slideIndex}
+              setSlideIndex={setSlideIndex}
+              t={t}
+            />
 
-            <div className="hero__panels">
-              <div className="panel">
-                <div className="panel__head">
-                  <span>
-                    {t.diff.title} / {sections[0].hash}
-                  </span>
-                  <span aria-hidden="true">
-                    +{String(t.diff.added.length).padStart(2, '0')} −{String(t.diff.removed.length).padStart(2, '0')}
-                  </span>
-                </div>
-                <div className="diff">
-                  {t.diff.added.map((line) => (
-                    <p className="diff__line diff__line--add" key={line}>
-                      {line}
-                    </p>
-                  ))}
-                  {t.diff.removed.map((line) => (
-                    <p className="diff__line diff__line--del" key={line}>
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </div>
+            <ExperienceSection
+              head={head('experiencia', 'experiencia-title')}
+              t={t}
+            />
 
-              <div className="panel">
-                <div className="panel__head">
-                  <span>{t.branches.title}</span>
-                  <span>{t.branches.count}</span>
-                </div>
-                <div className="branches">
-                  {t.projects.items.length ? (
-                    <ul className="branches__list">
-                      {t.projects.items.map((project) => (
-                        <li key={project.slug}>
-                          <a className="branches__link" href="#proyectos">
-                            <span className="branches__name">case-{project.slug}</span>
-                            <span className="branches__status">{project.status}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className="branches__empty">
-                      <p className="branches__title">{t.branches.pending}</p>
-                      <p className="branches__note">{t.branches.pendingNote}</p>
-                    </div>
-                  )}
-                  <ul className="tags">
-                    {t.branches.tags.map((tag) => (
-                      <li className="tag" key={tag}>
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
+            <StackSection
+              head={head('stack', 'stack-title')}
+              t={t}
+            />
 
-          <section id="proyectos" className="section" aria-labelledby="proyectos-title">
-            <SectionHead {...head('proyectos', 'proyectos-title', t.projects.intro)} />
-            {t.projects.items.length ? (
-              <div className="carousel">
-                {(() => {
-                  const n = t.projects.items.length;
-                  const prevIndex = (slideIndex - 1 + n) % n;
-                  const nextIndex = (slideIndex + 1) % n;
-                  const peeked = [prevIndex, slideIndex, nextIndex];
-                  const positions = ['peek-left', 'active', 'peek-right'];
-                  return peeked.map((index, i) => (
-                    <div
-                      key={t.projects.items[index].slug}
-                      id={`case-${t.projects.items[index].slug}`}
-                      className={`case-wrapper ${positions[i]}`}
-                      onClick={() => setSlideIndex(index)}
-                    >
-                      <ProjectCase project={t.projects.items[index]} t={t} />
-                    </div>
-                  ));
-                })()}
-                <div className="carousel__indicators" role="tablist" aria-label={t.projects.title}>
-                  {t.projects.items.map((project, index) => (
-                    <button
-                      key={index}
-                      className={`indicator${index===slideIndex?' active':''}`}
-                      role="tab"
-                      aria-selected={index===slideIndex}
-                      aria-label={project.name}
-                      aria-controls={`case-${project.slug}`}
-                      tabIndex={index===slideIndex ? 0 : -1}
-                      onClick={() => setSlideIndex(index)}
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <PendingPanel
-                badge={t.pendingBadge}
-                title={t.projects.empty}
-                note={t.projects.emptyNote}
-                action={{ href: links.github, label: t.projects.emptyAction }}
-              />
-            )}
-          </section>
+            <AboutSection
+              head={head('sobre-mi', 'sobre-mi-title')}
+              t={t}
+            />
 
-          <section id="experiencia" className="section" aria-labelledby="experiencia-title">
-            <SectionHead {...head('experiencia', 'experiencia-title')} />
-            {t.experience.items.length ? (
-              <div className="exp-list">
-                {t.experience.items.map((item) => (
-                  <ExperienceCase item={item} key={item.company} />
-                ))}
-              </div>
-            ) : (
-              <PendingPanel
-                badge={t.pendingBadge}
-                title={t.experience.empty}
-                note={t.experience.emptyNote}
-              />
-            )}
-          </section>
-
-          <section id="stack" className="section" aria-labelledby="stack-title">
-            <SectionHead {...head('stack', 'stack-title')} />
-            <div className="stack">
-              {t.stack.groups.map((group) => (
-                <div className="stack__group" key={group.id}>
-                  <h3 className="stack__label">{group.label}</h3>
-                  <ul className="stack__items">
-                    {group.items.map((item) => (
-                      <li className="stack__item" key={item.name}>
-                        <span className="stack__name">{item.name}</span>
-                        <span className="stack__level" data-level={item.level}>
-                          {t.stack.levels[item.level]}
-                        </span>
-                        {item.note ? <span className="stack__evidence">{item.note}</span> : null}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="stack__note">{t.stack.note}</p>
-          </section>
-
-          <section id="sobre-mi" className="section" aria-labelledby="sobre-mi-title">
-            <SectionHead {...head('sobre-mi', 'sobre-mi-title')} />
-            <ol className="method">
-              {t.about.steps.map((step, i) => (
-                <li className={`method__step${i % 2 === 0 ? ' method__step--left' : ' method__step--right'}`} key={step.n}>
-                  <span className="method__n" aria-hidden="true">{step.n}</span>
-                  <div>
-                    <h3 className="method__label">{step.label}</h3>
-                    <p className="method__text">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section id="contacto" className="section section--release" aria-labelledby="contacto-title">
-            <SectionHead {...head('contacto', 'contacto-title')} />
-            <p className="contact__lede">{t.contact.lede}</p>
-
-            <div className="contact__actions">
-              <a className="btn btn--contact" href={`mailto:${links.email}`}>
-                {t.contact.primary} <span aria-hidden="true">→</span>
-              </a>
-              <button type="button" className="btn" onClick={copyEmail}>
-                {copied ? t.contact.copied : t.contact.copy}
-                <svg className="btn__icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span className="visually-hidden"> {links.email}</span>
-              </button>
-              <span role="status" aria-live="polite" className="visually-hidden">
-                {copied ? t.contact.copied : ''}
-              </span>
-            </div>
-
-            <dl className="contact__list">
-              <div className="contact__row">
-                <dt>{t.contact.github}</dt>
-                <dd>
-                  <a className="link" href={links.github} target="_blank" rel="noreferrer">
-                    Euskindar <span aria-hidden="true">↗</span>
-                  </a>
-                </dd>
-              </div>
-              <div className="contact__row">
-                <dt>{t.contact.linkedin}</dt>
-                <dd>
-                  {links.linkedin ? (
-                    <a className="link" href={links.linkedin} target="_blank" rel="noreferrer">
-                      LinkedIn <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <span className="contact__pending">{t.contact.linkedinPending}</span>
-                  )}
-                </dd>
-              </div>
-              <div className="contact__row">
-                <dt>{t.contact.cv}</dt>
-                <dd>
-                  {links.cv ? (
-                    <a className="link" href={links.cv} download>
-                      PDF
-                    </a>
-                  ) : (
-                    <span className="contact__pending">
-                      {t.contact.cvPending}
-                      <em className="contact__pending-note">{t.contact.cvPendingNote}</em>
-                    </span>
-                  )}
-                </dd>
-              </div>
-            </dl>
-
-            <footer className="foot">
-              <a className="foot__top" href="#perfil">
-                {t.contact.backTop} <span aria-hidden="true">↑</span>
-              </a>
-            </footer>
-          </section>
+            <ContactSection
+              head={head('contacto', 'contacto-title')}
+              t={t}
+              copied={copied}
+              copyEmail={copyEmail}
+            />
           </div>
         </main>
       </div>

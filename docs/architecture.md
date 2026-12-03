@@ -23,12 +23,17 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 | `index.html` | Entrada HTML: CSP, `#root`, `<link>` a las dos hojas CSS, metadatos, dos metas `theme-color` con media, favicon y preload de fuente |
 | `public/boot.js` | Pre-pintado del tema en `<html>` antes del primer render; compartición de estado con `src/theme.js` |
 | `src/main.jsx` | Raíz React, `StrictMode`, import del CSS global |
-| `src/App.jsx` | Composición de la página, idioma, tema (estado local), observador de sección activa, carrusel de proyectos, salto suave a secciones (URL base), descarga CV con feedback, copia de email |
+| `src/App.jsx` | Composición de la página: importa `HeroSection`, `ProjectsSection`, `ExperienceSection`, `StackSection`, `AboutSection`, `ContactSection`; idioma, tema (estado local), observador de sección activa, carrusel de proyectos, salto suave a secciones (URL base), descarga CV con feedback, copia de email |
 | `src/theme.js` | `EuskindarTheme`: alterna `data-theme`, persiste la preferencia y sincroniza los metas `theme-color` |
 | `src/content.js` | Única fuente de contenido ES/EN, `links` (email, GitHub, LinkedIn, CV) y `sections` (id, hash, tipo, nodo) |
 | `src/components/RepoBar.jsx` | Barra de repositorio, conmutador ES/EN y switch de tema (pill de dos caras con glifos `☀`/`☾`) |
 | `src/components/CommitRail.jsx` | Grafo/índice de commits con carril de progreso |
-| `src/components/Sections.jsx` | `SectionHead`, `PendingPanel`, `ProjectCase` (con badge `status`), `ExperienceCase` |
+| `src/components/HeroSection.jsx` | Sección hero: título del perfil, path del repo, enlaces a contacto/proyectos, botón CV, spinner de carga, panel diff, ramas de proyectos y etiquetas |
+| `src/components/ProjectsSection.jsx` | Sección proyectos: encabezado, carrusel con indicadores (`role="tab"`), peek de tarjetas vecinas, estado pendiente |
+| `src/components/ExperienceSection.jsx` | Sección experiencia: encabezado, entradas por puesto (empresa/rol/fechas), estado pendiente |
+| `src/components/StackSection.jsx` | Sección stack: encabezado, etiquetas de nivel localizadas, tecnologías con nota de evidencia |
+| `src/components/AboutSection.jsx` | Sección about: encabezado, pasos del método (número, etiqueta, texto), alternancia `method__step--left`/`--right` |
+| `src/components/ContactSection.jsx` | Sección contacto: encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, estado pendiente de CV, botón "volver al inicio del historial" |
 | `src/components/Footer.jsx` | Footer técnico compacto (línea mono de repo/stack/año), presentacional |
 | `src/App.css` | Estilos de estructura y componentes |
 | `src/index.css` | `@font-face`, tokens, base, accesibilidad y reduced-motion |
