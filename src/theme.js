@@ -14,22 +14,27 @@ export const EuskindarTheme = {
   // Aplica el tema en el documento y lo devuelve; App lo guarda en estado
   // para que el switch re-renderice. Devolver evita leer el DOM dos veces.
   //
-  // @param {HTMLElement|null} [ref] — elemento del botón (para centrar el círculo).
+  // @param {HTMLElement|null} [ref] — elemento del botón; si existe y el
+  //   navegador soporta View Transitions, se anima el círculo.
   toggle(ref) {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
 
-    // Animación View Transition API: círculo desde el centro de la pantalla.
+    // El cambio de tema debe ocurrir DENTRO del callback de la View Transition
+    // para que el navegador capture el estado viejo y el nuevo y anime entre
+    // ellos. Si se aplica fuera, ambas capturas son iguales y no hay círculo.
+    const applyTheme = () => {
+      document.documentElement.dataset.theme = next
+    }
+
     if (
       ref &&
       document.startViewTransition &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      document.startViewTransition(() => {
-        document.documentElement.dataset.theme = next
-      })
+      document.startViewTransition(applyTheme)
+    } else {
+      applyTheme()
     }
-
-    document.documentElement.dataset.theme = next
 
     try {
       localStorage.setItem(THEME_KEY, next)

@@ -201,7 +201,7 @@
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
   align-items: start;
-  height: 100dvh;
+  height: calc(100dvh - var(--bar-h));
   /* Exponer el timeline de scroll del .doc a los consumidores hermanos */
   timeline-scope: --doc-scroll;
 }
@@ -211,7 +211,7 @@
   padding: clamp(var(--bar-h), 1rem + 2.4vw, 2.75rem) var(--pad-x) 1.5rem;
   overflow-y: auto;
   overflow-x: hidden;
-  height: 100dvh;
+  height: calc(100dvh - var(--bar-h));
   scroll-timeline: --doc-scroll block;
   scroll-behavior: smooth;
 }
@@ -275,10 +275,16 @@
   }
 
   .commit__hash,
-  .commit__msg,
   .commit__sub {
     transition:
       color 0.2s ease;
+  }
+
+  /* El título del commit activo cambia a azul al instante: sin transición de
+     color para que no pase por el tono claro de --ink (parpadeo blanco en tema
+     oscuro) antes de asentarse en azul. */
+  .commit__msg {
+    transition: none;
   }
 
   /* Commit activo: dot mayor, texto intenso */
@@ -501,15 +507,13 @@
   }
 }
 
-/* View Transition API: círculo que se expande desde el centro de la pantalla */
+/* Ripple del tema: el snapshot viejo se mantiene fijo debajo y el nuevo lo
+   descubre con un clip-path circular, así el círculo crece desde el centro en
+   lugar de un fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  animation: fade-out 0.5s ease-in-out;
 }
 
 ::view-transition-new(root) {
@@ -522,15 +526,6 @@
   }
   to {
     clip-path: circle(150% at 50% 50%);
-  }
-}
-
-@keyframes fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
   }
 }
 
