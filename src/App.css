@@ -1290,7 +1290,6 @@
 /* Método ----------------------------------------------------------------- */
 
 .method {
-  max-width: 52rem;
   border-top: 2px solid var(--ink);
 }
 
@@ -1316,7 +1315,6 @@
 
 .method__text {
   margin-top: 0.3rem;
-  max-width: 38rem;
   font-size: var(--text-base);
   line-height: 1.55;
   color: var(--ink-soft);
@@ -1351,6 +1349,7 @@
   grid-column: 1 / -1;
   position: relative;
   z-index: 1;
+  padding-right: 4rem;
 }
 
 .method__n {

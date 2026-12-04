@@ -55,20 +55,17 @@ describe('ContactSection', () => {
     expect(linkedinLink).toHaveAttribute('href', 'https://www.linkedin.com/in/julen-perez-hernandez')
   })
 
-  it('muestra el estado pendiente de CV cuando links.cv es null', () => {
-    renderContactSection()
-    expect(screen.getByText(content.es.contact.cvPending)).toBeInTheDocument()
-  })
-
   it('muestra el enlace a GitHub', () => {
     renderContactSection()
     const githubLink = screen.getByRole('link', { name: /euskindar/i })
     expect(githubLink).toHaveAttribute('href', links.github)
   })
 
-  it('muestra el estado pendiente de CV cuando links.cv es null', () => {
+  it('muestra el enlace de CV con download', () => {
     renderContactSection()
-    expect(screen.getByText(content.es.contact.cvPending)).toBeInTheDocument()
+    const cvLink = screen.getByRole('link', { name: /PDF/i })
+    expect(cvLink).toHaveAttribute('href', links.cv)
+    expect(cvLink).toHaveAttribute('download', '')
   })
 
   it('muestra el botón de volver al inicio del historial', () => {

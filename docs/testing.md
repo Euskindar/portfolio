@@ -33,7 +33,7 @@ Con `npm run dev`, verificar:
 - `?lang=en` abre la versión inglesa sin depender de `localStorage`.
 - Hover de botones/enlaces y foco de teclado visibles en todos los interactivos.
 - Copiar email funciona (con fallback si `navigator.clipboard` no está disponible) y el texto vuelve a «Copiar dirección» tras ~2 s.
-- LinkedIn y CV se muestran como pendientes cuando `links` está vacío.
+- LinkedIn y CV se muestran como disponibles (enlace real); no hay estado pendiente.
 - Sin scroll horizontal de 360px a 1440px+.
 - `prefers-reduced-motion` desactiva scroll suave y animaciones.
 
@@ -83,7 +83,7 @@ Tests de componentes (nivel unitario, cada sección como componente independient
 - `ExperienceSection.test.jsx` — encabezado, entradas por puesto (empresa/rol/fechas), estado pendiente y traducción ES/EN.
 - `StackSection.test.jsx` — encabezado, etiquetas de nivel localizadas, tecnologías con nota de evidencia, nivel por tecnología (verificado con `data-level`) y traducción ES/EN.
 - `AboutSection.test.jsx` — encabezado, pasos del método (número, etiqueta, texto), alternancia `method__step--left`/`--right` y traducción ES/EN.
-- `ContactSection.test.jsx` — encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, estado pendiente de CV, botón "volver al inicio del historial" y traducción ES/EN.
+- `ContactSection.test.jsx` — encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, CV descargable, botón "volver al inicio del historial" y traducción ES/EN.
 
 > Las suites JSX requieren `@testing-library/dom` (peer dependency de `@testing-library/react`); debe estar instalada explícitamente. Las interacciones usan `fireEvent` (envuelve en `act`), no `.click()` nativo, para que React 19 vuelque el estado.
 

@@ -33,7 +33,7 @@ La home es una superficie única: un perfil de repositorio con seis secciones an
 | `src/components/ExperienceSection.jsx` | Sección experiencia: encabezado, entradas por puesto (empresa/rol/fechas), estado pendiente |
 | `src/components/StackSection.jsx` | Sección stack: encabezado, etiquetas de nivel localizadas, tecnologías con nota de evidencia |
 | `src/components/AboutSection.jsx` | Sección about: encabezado, pasos del método (número, etiqueta, texto), alternancia `method__step--left`/`--right` |
-| `src/components/ContactSection.jsx` | Sección contacto: encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, estado pendiente de CV, botón "volver al inicio del historial" |
+| `src/components/ContactSection.jsx` | Sección contacto: encabezado, enlace mailto, botón copiar email, LinkedIn, GitHub, CV descargable, botón "volver al inicio del historial" |
 | `src/components/Footer.jsx` | Footer técnico compacto (línea mono de repo/stack/año), presentacional |
 | `src/App.css` | Estilos de estructura y componentes |
 | `src/index.css` | `@font-face`, tokens, base, accesibilidad y reduced-motion |
