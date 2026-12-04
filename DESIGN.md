@@ -22,37 +22,37 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Helvetica Neue, Segoe UI, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 1.2rem + 5.4vw, 4.625rem)"
+    fontSize: "clamp(2.75rem, 1.4rem + 5.8vw, 5rem)"
     fontWeight: 800
     lineHeight: 0.94
     letterSpacing: "-0.055em"
   headline:
     fontFamily: "Archivo, Helvetica Neue, Segoe UI, Arial, sans-serif"
-    fontSize: "clamp(1.75rem, 1.3rem + 2vw, 2.75rem)"
+    fontSize: "clamp(1.9rem, 1.4rem + 2.2vw, 3rem)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.035em"
   lede:
     fontFamily: "Archivo, Helvetica Neue, Segoe UI, Arial, sans-serif"
-    fontSize: "clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem)"
+    fontSize: "clamp(1.125rem, 1rem + 0.55vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   body:
     fontFamily: "Archivo, Helvetica Neue, Segoe UI, Arial, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   label:
     fontFamily: "Azeret Mono, ui-monospace, SF Mono, Cascadia Mono, Menlo, monospace"
-    fontSize: "0.6875rem"
+    fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0.14em"
   code:
     fontFamily: "Azeret Mono, ui-monospace, SF Mono, Cascadia Mono, Menlo, monospace"
-    fontSize: "0.6875rem"
+    fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "0.03em"
@@ -151,7 +151,7 @@ Dos voces autoalojadas en `public/fonts/` (SIL OFL), sin peticiones a terceros:
 - **Archivo** (variable 400–800) es la voz de la prosa: titulares, cuerpo, microcopy. El hero va a 800 con tracking negativo fuerte; los H2 a 700 con −0.035em. La prosa de lectura va de 0.8125rem a 1.1875rem y ningún texto funcional baja de 11px.
 - **Azeret Mono** (400/500) es la voz del sistema: hashes, metadatos, chips, cabeceras de panel, líneas de diff, botones y etiquetas. Siempre en versalitas o con tracking amplio (`0.14em` etiquetas, `0.03em` código).
 
-Escala: `--text-h1` clamp 2.5→4.625rem, `--text-h2` clamp 1.75→2.75rem, `--text-lede` clamp 1.0625→1.1875rem, `--text-base` 1rem, `--text-xs` 0.6875rem (suelo absoluto: no hay texto funcional por debajo de 11px).
+Escala: `--text-h1` clamp 2.75→5rem, `--text-h2` clamp 1.9→3rem, `--text-lede` clamp 1.125→1.3125rem, `--text-base` 1.0625rem, `--text-xs` 0.75rem (suelo absoluto: no hay texto funcional por debajo de 12px).
 
 Párrafos con `text-wrap: pretty` y titulares con `text-wrap: balance` para evitar viudas en anchos estrechos.
 

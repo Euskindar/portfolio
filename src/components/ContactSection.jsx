@@ -1,4 +1,5 @@
 import { SectionHead } from './Sections'
+import { links } from '../content'
 
 export function ContactSection({ head, t, copied, copyEmail }) {
   return (
@@ -68,11 +69,4 @@ export function ContactSection({ head, t, copied, copyEmail }) {
       </footer>
     </section>
   )
-}
-
-const links = {
-  email: 'julenjph@hotmail.com',
-  github: 'https://github.com/Euskindar',
-  linkedin: 'https://www.linkedin.com/in/julen-perez-hernandez',
-  cv: null,
 }
